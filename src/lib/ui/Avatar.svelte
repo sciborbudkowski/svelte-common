@@ -40,8 +40,7 @@
         --ic: ${initialsColor};
         --bc: ${backgroundColor};
 		${style}
-    `}
->
+    `}>
 	{#if type === 'initials'}
 		<div class="content">
 			{#if initials != null}{initials}{:else if fallback}{@render fallback()}{:else}??{/if}
@@ -51,10 +50,7 @@
 			<img {...imageProps} src={imageUrl} {alt} class={['image', imageProps.class]} />
 		{/if}
 	{:else if type === 'mixed'}
-		<div
-			class="background"
-			style:background-image={imageUrl ? `url(${JSON.stringify(imageUrl)})` : 'none'}
-		>
+		<div class="background" style:background-image={imageUrl ? `url(${JSON.stringify(imageUrl)})` : 'none'}>
 			{#if initials != null}{initials}{:else if fallback}{@render fallback()}{:else}??{/if}
 		</div>
 	{/if}

@@ -47,15 +47,12 @@
 			const viewportHeight = window.innerHeight;
 			const scrollHeight = document.documentElement.scrollHeight;
 
-			visible =
-				scrollHeight > viewportHeight && scrollTop + viewportHeight < scrollHeight - threshold;
+			visible = scrollHeight > viewportHeight && scrollTop + viewportHeight < scrollHeight - threshold;
 
 			return;
 		}
 
-		visible =
-			target.scrollHeight > target.clientHeight &&
-			target.scrollTop + target.clientHeight < target.scrollHeight - threshold;
+		visible = target.scrollHeight > target.clientHeight && target.scrollTop + target.clientHeight < target.scrollHeight - threshold;
 	}
 
 	$effect(() => {
@@ -134,8 +131,7 @@
         --ft: ${fadingTime};
         --bounce: ${bounce};
         ${style ?? ''}
-    `}
->
+    `}>
 	<Icon name="chevron-down" />
 </div>
 

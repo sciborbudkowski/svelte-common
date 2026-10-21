@@ -25,6 +25,7 @@ export { default as LoaderView } from './ui/LoaderView.svelte';
 export { default as ToastStackView } from './ui/ToastStackView.svelte';
 export { default as ManagedLoader } from './ui/Loader.svelte';
 export { default as ManagedToastStack } from './ui/ToastStack.svelte';
+export { default as DateTimePicker } from './ui/DateTimePicker.svelte';
 
 // Types
 export type * from './ui/types.ts';

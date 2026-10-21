@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-	formatDate,
-	toYMDHMDate,
-	toHMSTime,
-	getDistanceToNow,
-	formatDateDifference,
-	getTimeDifference
-} from './date.ts';
+import { formatDate, toYMDHMDate, toHMSTime, getDistanceToNow, formatDateDifference, getTimeDifference } from './date.ts';
 
 describe('date inputs', () => {
 	it('accepts epoch zero consistently with a Date object', () => {

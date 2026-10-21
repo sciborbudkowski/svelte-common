@@ -49,10 +49,7 @@ export const hideLoader = () => {
 	loaderState.isVisible = false;
 };
 
-export const updateLoaderProgress = (
-	percentage: number,
-	status: string = 'Proszę czekać.'
-): void => {
+export const updateLoaderProgress = (percentage: number, status: string = 'Proszę czekać.'): void => {
 	requireBrowser('updateLoaderProgress');
 
 	loaderState.progress = Number.isFinite(percentage) ? Math.min(100, Math.max(0, percentage)) : 0;

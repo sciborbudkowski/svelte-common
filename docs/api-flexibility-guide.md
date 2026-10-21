@@ -229,10 +229,7 @@ for the full existing CollapsibleCard markup/transitions.
 	import { createControllableState } from './createControllableState.svelte.ts';
 
 	type Details = { reason: 'trigger'; event?: Event };
-	type TriggerProps = Omit<
-		HTMLButtonAttributes,
-		'children' | 'id' | 'type' | 'aria-expanded' | 'aria-controls'
-	>;
+	type TriggerProps = Omit<HTMLButtonAttributes, 'children' | 'id' | 'type' | 'aria-expanded' | 'aria-controls'>;
 	type Props = Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
 		open?: boolean;
 		defaultOpen?: boolean;
@@ -272,13 +269,7 @@ for the full existing CollapsibleCard markup/transitions.
 	}
 </script>
 
-<div
-	{...rest}
-	{id}
-	class={['sc-collapsible', className]}
-	{style}
-	data-state={state.value ? 'open' : 'closed'}
->
+<div {...rest} {id} class={['sc-collapsible', className]} {style} data-state={state.value ? 'open' : 'closed'}>
 	<button
 		{...triggerProps}
 		id={`${id}-trigger`}
@@ -287,8 +278,7 @@ for the full existing CollapsibleCard markup/transitions.
 		disabled={disabled || triggerProps.disabled}
 		aria-expanded={state.value}
 		aria-controls={`${id}-panel`}
-		onclick={handleTrigger}
-	>
+		onclick={handleTrigger}>
 		{triggerLabel}
 	</button>
 	{#if state.value}
@@ -318,8 +308,7 @@ the trigger further, but cannot make it a form submit button or break panel targ
 	data-testid="account-card"
 	onOpenChange={(next, details) => {
 		console.log(next, details.reason);
-	}}
->
+	}}>
 	<p>The component owns whether these details are open.</p>
 </ProposedCollapsible>
 ```
@@ -333,20 +322,23 @@ the trigger further, but cannot make it a form submit button or break panel targ
 	let locked = $state(false);
 </script>
 
-<label><input type="checkbox" bind:checked={locked} /> Reject toggle requests</label>
+<label>
+	<input type="checkbox" bind:checked={locked} />
+	 Reject toggle requests
+</label>
 <button
 	type="button"
 	onclick={() => {
 		expanded = !expanded;
-	}}>Change from parent</button
->
+	}}>
+	Change from parent
+</button>
 
 <ProposedCollapsible
 	open={expanded}
 	onOpenChange={(next) => {
 		if (!locked) expanded = next;
-	}}
->
+	}}>
 	<p>The parent decides whether a requested change is accepted.</p>
 </ProposedCollapsible>
 ```
@@ -372,10 +364,7 @@ Use a root-level controlled collection:
 type AccordionStateProps = {
 	value?: readonly string[];
 	defaultValue?: readonly string[];
-	onValueChange?: (
-		next: string[],
-		details: { reason: 'trigger'; itemId: string; event?: Event }
-	) => void;
+	onValueChange?: (next: string[], details: { reason: 'trigger'; itemId: string; event?: Event }) => void;
 	multiple?: boolean;
 };
 ```

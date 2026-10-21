@@ -82,19 +82,12 @@ function trapTab(event: KeyboardEvent): void {
 function updateBackground(): void {
 	const active = overlays
 		.filter((entry) => entry.element.isConnected)
-		.reduce<Overlay | null>(
-			(top, entry) => (!top || entry.priority >= top.priority ? entry : top),
-			null
-		);
+		.reduce<Overlay | null>((top, entry) => (!top || entry.priority >= top.priority ? entry : top), null);
 	activeOverlay = active;
 	// eslint-disable-next-line svelte/prefer-svelte-reactivity -- local DOM traversal
 	const blocked = new Set<HTMLElement>();
 	if (active) {
-		for (
-			let branch: HTMLElement | null = active.element;
-			branch && branch !== document.body;
-			branch = branch.parentElement
-		) {
+		for (let branch: HTMLElement | null = active.element; branch && branch !== document.body; branch = branch.parentElement) {
 			for (const sibling of branch.parentElement?.children ?? []) {
 				if (sibling !== branch && sibling instanceof HTMLElement) blocked.add(sibling);
 			}
@@ -119,12 +112,7 @@ function updateBackground(): void {
 }
 
 /** Isolate the active overlay, even when components live in different DOM branches. */
-export function registerOverlay(
-	element: HTMLElement,
-	focusTarget: HTMLElement,
-	priority = 0,
-	restoreFocus = false
-): () => void {
+export function registerOverlay(element: HTMLElement, focusTarget: HTMLElement, priority = 0, restoreFocus = false): () => void {
 	const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 	const entry: Overlay = {
 		element,
@@ -150,11 +138,7 @@ export function registerOverlay(
 		if (released) return;
 		released = true;
 		for (const other of overlays) {
-			if (
-				other !== entry &&
-				(other.previousOverlay === entry ||
-					(other.previous && entry.focusTarget.contains(other.previous)))
-			) {
+			if (other !== entry && (other.previousOverlay === entry || (other.previous && entry.focusTarget.contains(other.previous)))) {
 				other.previous = entry.previous;
 				other.previousOverlay = entry.previousOverlay;
 			}
@@ -169,15 +153,9 @@ export function registerOverlay(
 		}
 		void tick().then(() => {
 			const previous = entry.previous;
-			if (
-				restoreFocus &&
-				previous &&
-				canReceiveFocus(previous) &&
-				(!activeOverlay || activeOverlay.focusTarget.contains(previous))
-			)
+			if (restoreFocus && previous && canReceiveFocus(previous) && (!activeOverlay || activeOverlay.focusTarget.contains(previous)))
 				previous.focus({ preventScroll: true });
-			else if (activeOverlay && !activeOverlay.focusTarget.contains(document.activeElement))
-				focusOverlay();
+			else if (activeOverlay && !activeOverlay.focusTarget.contains(document.activeElement)) focusOverlay();
 		});
 	};
 }

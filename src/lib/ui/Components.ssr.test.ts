@@ -36,10 +36,7 @@ const cases: [string, () => ReturnType<typeof render>][] = [
 				props: { items: [{ id: 'local', type: 'info', message: 'Local toast', timestamp: 1 }] }
 			})
 	],
-	[
-		'Dialog',
-		() => render(lib.Dialog, { props: { defaultOpen: true, 'aria-label': 'Local dialog' } })
-	],
+	['Dialog', () => render(lib.Dialog, { props: { defaultOpen: true, 'aria-label': 'Local dialog' } })],
 	['ManagedModal', () => render(lib.ManagedModal, { props: { modalId: 'ssr-managed' } })],
 	['FloatingAction', () => render(lib.FloatingAction, { props: { id: 'ssr-action' } })],
 	['FloatingLink', () => render(lib.FloatingLink, { props: { id: 'ssr-link', href: '/link' } })],
@@ -47,11 +44,7 @@ const cases: [string, () => ReturnType<typeof render>][] = [
 	['AlertModal', () => render(lib.AlertModal)],
 	['ConfirmModal', () => render(lib.ConfirmModal)],
 	['ToastStack', () => render(lib.ToastStack)],
-	[
-		'CollapsibleCard',
-		() =>
-			render(lib.CollapsibleCard, { props: { visibleContent: content, hiddenContent: content } })
-	],
+	['CollapsibleCard', () => render(lib.CollapsibleCard, { props: { visibleContent: content, hiddenContent: content } })],
 	['Accordion/AccordionItem', () => render(AccordionFixture)],
 	['Spinner', () => render(lib.Spinner)],
 	['Avatar', () => render(lib.Avatar)],
@@ -62,9 +55,7 @@ const cases: [string, () => ReturnType<typeof render>][] = [
 
 describe('component SSR', () => {
 	it('honors a controlled empty selection during SSR despite legacy item defaults', () => {
-		expect(
-			render(MigrationAccordionFixture, { props: { value: [], legacyItemOpen: true } }).body
-		).not.toContain('aria-expanded="true"');
+		expect(render(MigrationAccordionFixture, { props: { value: [], legacyItemOpen: true } }).body).not.toContain('aria-expanded="true"');
 	});
 	it('renders the controlled carousel index and stable card relationships during SSR', () => {
 		const output = render(lib.Carousel, {

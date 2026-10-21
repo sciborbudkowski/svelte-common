@@ -1,4 +1,5 @@
-/* Application tokens shared by all style entry points. */
+/* src/lib/styles/tokens.css */
+
 :root {
 	--sc-top-bar-height: 0px; /* optional; use a CSS length */
 	--sc-bottom-bar-height: 0px; /* optional; use a CSS length */

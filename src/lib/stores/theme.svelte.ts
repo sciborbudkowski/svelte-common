@@ -100,8 +100,7 @@ export function initializeTheme(): () => void {
 	const handleStorage = (event: StorageEvent): void => {
 		if (event.storageArea !== window.localStorage) return;
 		if (event.key === null) applyTheme(getStoredPreference());
-		else if (event.key === THEME_STORAGE_KEY)
-			applyTheme(isThemePreference(event.newValue) ? event.newValue : 'system');
+		else if (event.key === THEME_STORAGE_KEY) applyTheme(isThemePreference(event.newValue) ? event.newValue : 'system');
 	};
 
 	query.addEventListener('change', handleSystemChange);

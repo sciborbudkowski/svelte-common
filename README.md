@@ -21,15 +21,7 @@ stylesheet once in the application root. It includes global element styles and a
 <script lang="ts">
 	import 'svelte-common/styles.css';
 	import { onMount } from 'svelte';
-	import {
-		AlertModal,
-		ConfirmModal,
-		Loader,
-		ToastStack,
-		initializeTheme,
-		requestConfirmation,
-		showSuccessToast
-	} from 'svelte-common';
+	import { AlertModal, ConfirmModal, Loader, ToastStack, initializeTheme, requestConfirmation, showSuccessToast } from 'svelte-common';
 
 	onMount(initializeTheme);
 

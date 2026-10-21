@@ -99,8 +99,9 @@ network operation or data persistence in a modal.
 	type="button"
 	onclick={() => {
 		open = true;
-	}}>Review</button
->
+	}}>
+	Review
+</button>
 <Modal
 	id="controlled-review"
 	{open}
@@ -111,8 +112,7 @@ network operation or data persistence in a modal.
 	}}
 	onCancel={() => {
 		open = false;
-	}}
->
+	}}>
 	{#snippet content()}<p>Apply these changes?</p>{/snippet}
 </Modal>
 {#if accepted}<p>Accepted.</p>{/if}

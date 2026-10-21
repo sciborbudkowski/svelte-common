@@ -68,8 +68,7 @@
 	{id}
 	class={['accrd-item', cssClass]}
 	data-state={openState() ? 'open' : 'closed'}
-	data-disabled={disabled || ctx.isDisabled() || undefined}
->
+	data-disabled={disabled || ctx.isDisabled() || undefined}>
 	<div class="accrd-header">
 		<button
 			{...triggerProps}
@@ -80,8 +79,7 @@
 			aria-label={triggerProps['aria-label'] ?? (trigger ? title : undefined)}
 			aria-expanded={openState()}
 			aria-controls={panelId}
-			id={headerId}
-		>
+			id={headerId}>
 			{#if trigger}{@render trigger({
 					open: openState(),
 					disabled: disabled || ctx.isDisabled() || !!triggerProps.disabled
@@ -115,8 +113,7 @@
 			role="region"
 			aria-labelledby={headerId}
 			class={['accrd-panel', panelProps.class]}
-			transition:slide={{ duration: 200 }}
-		>
+			transition:slide={{ duration: 200 }}>
 			{@render children?.()}
 		</div>
 	{/if}

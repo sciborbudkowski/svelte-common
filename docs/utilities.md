@@ -156,8 +156,7 @@ passed to `document.querySelector`; found elements use `scrollIntoView` with
 	import { scrollToTarget } from 'svelte-common';
 </script>
 
-<button type="button" onclick={() => scrollToTarget('#details')}>Details</button>
-<section id="details"><h2>Details</h2></section>
+<button type="button" onclick={() => scrollToTarget('#details')}>Details</button><section id="details"><h2>Details</h2></section>
 ```
 
 Supply a valid CSS selector; invalid selector syntax can throw. This helper does

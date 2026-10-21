@@ -43,8 +43,7 @@
         --sv-top: ${top};
         --sv-font-size: ${fontSize};
         ${style ?? ''}
-    `}
->
+    `}>
 	[W: {w} | H: {h}]
 </div>
 

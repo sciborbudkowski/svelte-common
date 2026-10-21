@@ -2,11 +2,7 @@
 	import { onDestroy, tick, untrack, type Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { canReceiveFocus, getTabbableElements } from '../utils/focus.ts';
-	import {
-		registerOverlay,
-		isActiveOverlay,
-		containsActiveOverlay
-	} from '../utils/overlays.svelte.ts';
+	import { registerOverlay, isActiveOverlay, containsActiveOverlay } from '../utils/overlays.svelte.ts';
 	import { modalStack, registerModal, unregisterModal } from '../stores/modal.svelte.ts';
 	import { createControllableState } from './internal/controllable.svelte.ts';
 	import type { OpenChangeDetails, ChangeHandler, ButtonPartProps } from './contracts.ts';
@@ -48,10 +44,7 @@
 		class: cssClass,
 		style,
 		...rest
-	}: Omit<
-		HTMLAttributes<HTMLDivElement>,
-		'children' | 'role' | 'aria-modal' | 'aria-busy' | 'aria-hidden' | 'inert' | 'tabindex'
-	> & {
+	}: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role' | 'aria-modal' | 'aria-busy' | 'aria-hidden' | 'inert' | 'tabindex'> & {
 		id?: string;
 		open?: boolean;
 		defaultOpen?: boolean;
@@ -100,24 +93,14 @@
 	let generation = 0;
 	let destroyed = false;
 	const actionPending = $derived(
-		busy ||
-			disabled ||
-			(confirmingAction !== null &&
-				confirmingAction.id === id &&
-				confirmingAction.key === openingKey)
+		busy || disabled || (confirmingAction !== null && confirmingAction.id === id && confirmingAction.key === openingKey)
 	);
 	onDestroy(() => {
 		destroyed = true;
 		confirmingAction = null;
 	});
 	function owns(action: Action): boolean {
-		return (
-			!destroyed &&
-			isOpen &&
-			id === action.id &&
-			openingKey === action.key &&
-			generation === action.generation
-		);
+		return !destroyed && isOpen && id === action.id && openingKey === action.key && generation === action.generation;
 	}
 	function canAct(): boolean {
 		return !actionPending && isOpen && isTopMost && isActiveOverlay(backdropEl);
@@ -138,8 +121,7 @@
 		confirmingAction = action;
 		try {
 			await onConfirm?.();
-			if (owns(action) && confirmingAction === action)
-				openState.request(false, { reason: 'confirm', event });
+			if (owns(action) && confirmingAction === action) openState.request(false, { reason: 'confirm', event });
 		} catch (error) {
 			report(error, 'confirm');
 		} finally {
@@ -164,9 +146,7 @@
 		event.stopPropagation();
 		cancel('close-button', event);
 	}
-	function cancelFromButton(
-		event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }
-	) {
+	function cancelFromButton(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }) {
 		if (!canAct() || cancelButtonProps.disabled) return;
 		cancelButtonProps.onclick?.(event);
 		if (!event.defaultPrevented) cancel('cancel', event);
@@ -190,9 +170,7 @@
 					? event.shiftKey
 						? candidates.at(-1)
 						: candidates[0]
-					: candidates[
-							(current + (event.shiftKey ? -1 : 1) + candidates.length) % candidates.length
-						];
+					: candidates[(current + (event.shiftKey ? -1 : 1) + candidates.length) % candidates.length];
 			event.preventDefault();
 			(target ?? dialogEl).focus();
 		}
@@ -226,10 +204,7 @@
 		void tick().then(() => {
 			if (cancelled || !isOpen || !isTopMost || !isActiveOverlay(backdropEl)) return;
 			const autofocus = dialogEl?.querySelector<HTMLElement>('[autofocus]');
-			const target =
-				autofocus && canReceiveFocus(autofocus)
-					? autofocus
-					: (dialogEl && getTabbableElements(dialogEl)[0]) || dialogEl;
+			const target = autofocus && canReceiveFocus(autofocus) ? autofocus : (dialogEl && getTabbableElements(dialogEl)[0]) || dialogEl;
 			target?.focus();
 			initialFocusApplied = true;
 		});
@@ -246,8 +221,7 @@
 		bind:this={backdropEl}
 		class={['modal-backdrop', `mp-${position}`, isTopMost && 'is-topmost', backdropProps.class]}
 		style={`--modal-depth: ${Math.max(stackIndex, 0)}; ${backdropProps.style ?? ''}`}
-		onclick={closeFromBackdrop}
-	>
+		onclick={closeFromBackdrop}>
 		<div
 			{...rest}
 			{id}
@@ -257,19 +231,14 @@
 			data-state="open"
 			data-disabled={disabled || undefined}
 			role="dialog"
-			aria-label={rest['aria-label'] ??
-				ariaLabel ??
-				(!header && !ariaLabelledby && !rest['aria-labelledby'] ? 'Dialog' : undefined)}
-			aria-labelledby={rest['aria-labelledby'] ??
-				ariaLabelledby ??
-				(!rest['aria-label'] && !ariaLabel && header ? titleId : undefined)}
+			aria-label={rest['aria-label'] ?? ariaLabel ?? (!header && !ariaLabelledby && !rest['aria-labelledby'] ? 'Dialog' : undefined)}
+			aria-labelledby={rest['aria-labelledby'] ?? ariaLabelledby ?? (!rest['aria-label'] && !ariaLabel && header ? titleId : undefined)}
 			aria-busy={actionPending}
 			aria-modal={isTopMost && isActiveOverlay(backdropEl)}
 			aria-hidden={!isTopMost && !containsActiveOverlay(dialogEl)}
 			inert={!isTopMost && !containsActiveOverlay(dialogEl) ? true : undefined}
 			use:syncInert={!isTopMost && !containsActiveOverlay(dialogEl)}
-			tabindex="-1"
-		>
+			tabindex="-1">
 			<div {...headerProps} class={['modal-header', headerProps.class ?? headerClass]}>
 				<div id={titleId}>{@render header?.()}</div>
 				<button
@@ -278,8 +247,7 @@
 					class={['button-close', closeButtonProps.class]}
 					aria-label={closeButtonProps['aria-label'] ?? closeLabel}
 					onclick={closeFromButton}
-					disabled={actionPending || closeButtonProps.disabled}
-				>
+					disabled={actionPending || closeButtonProps.disabled}>
 					{#if closeIcon}{@render closeIcon()}{:else}<Icon name="close" />{/if}
 				</button>
 			</div>
@@ -288,24 +256,26 @@
 			</div>
 			<div {...footerProps} class={['modal-footer', footerProps.class]}>
 				{#if footer}{@render footer()}{:else}
-					<span
-						><button
+					<span>
+						<button
 							{...cancelButtonProps}
 							type="button"
 							class={['outline', 'neutral', cancelButtonProps.class]}
 							onclick={cancelFromButton}
-							disabled={actionPending || cancelButtonProps.disabled}>{cancelButtonLabel}</button
-						></span
-					>
-					<span
-						><button
+							disabled={actionPending || cancelButtonProps.disabled}>
+							{cancelButtonLabel}
+						</button>
+					</span>
+					<span>
+						<button
 							{...confirmButtonProps}
 							type="button"
 							class={['brand', confirmButtonProps.class]}
 							onclick={confirm}
-							disabled={actionPending || confirmButtonProps.disabled}>{confirmButtonLabel}</button
-						></span
-					>
+							disabled={actionPending || confirmButtonProps.disabled}>
+							{confirmButtonLabel}
+						</button>
+					</span>
 				{/if}
 			</div>
 		</div>

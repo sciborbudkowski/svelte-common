@@ -43,10 +43,7 @@ export function getTabbableElements(root: HTMLElement): HTMLElement[] {
 		if (element.hasAttribute('tabindex')) return element.tabIndex;
 		if (element.matches('[contenteditable]:not([contenteditable="false"])')) {
 			const editingParent = element.parentElement?.closest('[contenteditable]');
-			return editingParent &&
-				editingParent.getAttribute('contenteditable')?.toLowerCase() !== 'false'
-				? -1
-				: 0;
+			return editingParent && editingParent.getAttribute('contenteditable')?.toLowerCase() !== 'false' ? -1 : 0;
 		}
 		if (element.matches('summary, audio[controls], video[controls]')) return 0;
 		return element.tabIndex;
@@ -55,14 +52,10 @@ export function getTabbableElements(root: HTMLElement): HTMLElement[] {
 		(element) => tabIndex(element) >= 0 && canReceiveFocus(element)
 	);
 	const radioIsTabbable = (element: HTMLElement): boolean => {
-		if (!(element instanceof HTMLInputElement) || element.type !== 'radio' || !element.name)
-			return true;
+		if (!(element instanceof HTMLInputElement) || element.type !== 'radio' || !element.name) return true;
 		const group = candidates.filter(
 			(other): other is HTMLInputElement =>
-				other instanceof HTMLInputElement &&
-				other.type === 'radio' &&
-				other.name === element.name &&
-				other.form === element.form
+				other instanceof HTMLInputElement && other.type === 'radio' && other.name === element.name && other.form === element.form
 		);
 		return element === (group.find((radio) => radio.checked) ?? group[0]);
 	};

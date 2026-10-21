@@ -6,12 +6,7 @@
 	import { syncInert } from './internal/inert.ts';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { createControllableState } from './internal/controllable.svelte.ts';
-	import type {
-		ButtonPartProps,
-		PanelPartProps,
-		ChangeHandler,
-		ChangeDetails
-	} from './contracts.ts';
+	import type { ButtonPartProps, PanelPartProps, ChangeHandler, ChangeDetails } from './contracts.ts';
 
 	const componentId = $props.id();
 
@@ -80,14 +75,7 @@
 	}
 </script>
 
-<div
-	{...rest}
-	{id}
-	class={['card', cssClass]}
-	{style}
-	data-state={isOpen ? 'open' : 'closed'}
-	data-disabled={disabled || undefined}
->
+<div {...rest} {id} class={['card', cssClass]} {style} data-state={isOpen ? 'open' : 'closed'} data-disabled={disabled || undefined}>
 	{#if header}
 		<div {...headerProps} class={['card-header', headerProps.class]}>{@render header?.()}</div>
 	{/if}
@@ -99,14 +87,10 @@
 						{...triggerProps}
 						disabled={disabled || triggerProps.disabled}
 						type="button"
-						class={[
-							'sc-collapsible-trigger',
-							triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass
-						]}
+						class={['sc-collapsible-trigger', triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass]}
 						aria-expanded={isOpen}
 						aria-controls={panelId}
-						onclick={toggle}
-					>
+						onclick={toggle}>
 						{@render visibleContent?.()}
 					</button>
 				{:else}
@@ -116,15 +100,11 @@
 					{...triggerProps}
 					disabled={disabled || triggerProps.disabled}
 					type="button"
-					class={[
-						'sc-collapsible-trigger',
-						triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass
-					]}
+					class={['sc-collapsible-trigger', triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass]}
 					aria-expanded={isOpen}
 					aria-label={toggleLabel}
 					aria-controls={panelId}
-					onclick={toggle}
-				>
+					onclick={toggle}>
 					{#if trigger}{@render trigger({
 							open: isOpen,
 							disabled: disabled || !!triggerProps.disabled
@@ -137,16 +117,12 @@
 					{...triggerProps}
 					disabled={disabled || triggerProps.disabled}
 					type="button"
-					class={[
-						'sc-collapsible-trigger',
-						triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass
-					]}
+					class={['sc-collapsible-trigger', triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass]}
 					aria-expanded={isOpen}
 					aria-label={toggleLabel}
 					aria-controls={panelId}
 					style={`padding: 0; ${triggerProps.style ?? ''}`}
-					onclick={toggle}
-				>
+					onclick={toggle}>
 					{#if trigger}{@render trigger({
 							open: isOpen,
 							disabled: disabled || !!triggerProps.disabled
@@ -157,14 +133,10 @@
 						{...triggerProps}
 						disabled={disabled || triggerProps.disabled}
 						type="button"
-						class={[
-							'sc-collapsible-trigger',
-							triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass
-						]}
+						class={['sc-collapsible-trigger', triggerProps.class !== undefined ? triggerProps.class : showMoreLessLabelClass]}
 						aria-expanded={isOpen}
 						aria-controls={panelId}
-						onclick={toggle}
-					>
+						onclick={toggle}>
 						{@render visibleContent?.()}
 					</button>
 				{:else}
@@ -178,8 +150,7 @@
 			aria-hidden={!isOpen}
 			inert={!isOpen ? true : undefined}
 			use:syncInert={!isOpen}
-			data-state={isOpen ? 'open' : 'closed'}
-		>
+			data-state={isOpen ? 'open' : 'closed'}>
 			{#if isOpen}
 				<div transition:slide={{ duration: 300 }}>
 					{@render hiddenContent?.()}

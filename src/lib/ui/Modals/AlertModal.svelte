@@ -15,16 +15,7 @@
 		...props
 	}: Omit<
 		ComponentProps<typeof Dialog>,
-		| 'open'
-		| 'defaultOpen'
-		| 'openingKey'
-		| 'onConfirm'
-		| 'onCancel'
-		| 'onOpenChange'
-		| 'header'
-		| 'content'
-		| 'children'
-		| 'footer'
+		'open' | 'defaultOpen' | 'openingKey' | 'onConfirm' | 'onCancel' | 'onOpenChange' | 'header' | 'content' | 'children' | 'footer'
 	> & {
 		titles?: Partial<Record<'info' | 'success' | 'warning' | 'error', string>>;
 		okLabel?: string;
@@ -80,8 +71,7 @@
 	headerProps={{ ...headerProps, class: [alertClass, headerProps.class ?? props.headerClass] }}
 	{header}
 	{content}
-	{footer}
-/>
+	{footer} />
 
 {#snippet header()}<div>
 		<Icon name={icon} class="me-2" />{titles[modal.type] ?? title}
@@ -96,7 +86,7 @@
 
 {#snippet footer()}
 	<div class="w-100 py-1 text-center">
-		<button type="button" class="btn" onclick={closeAlertModal}>{okLabel}</button>
+		<button type="button" class="neutral btn" onclick={closeAlertModal}>{okLabel}</button>
 	</div>
 {/snippet}
 

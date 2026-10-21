@@ -13,12 +13,7 @@ import Carousel from './Carousel.svelte';
 import ScrollHint from './ScrollHint.svelte';
 import ScrollIndicator from './ScrollIndicator.svelte';
 import { EphemeralStorage } from '../services/storage.ts';
-import {
-	clearToasts,
-	dismissToast,
-	getVisibleToasts,
-	showToast
-} from '../stores/toaststack.svelte.ts';
+import { clearToasts, dismissToast, getVisibleToasts, showToast } from '../stores/toaststack.svelte.ts';
 import { hideLoader, showLoader, updateLoaderProgress } from '../stores/loader.svelte.ts';
 import { openModal, closeModal } from '../stores/modal.svelte.ts';
 import { getTabbableElements } from '../utils/focus.ts';
@@ -171,10 +166,7 @@ describe('floating buttons, avatars and accordions', () => {
 		render(FloatingButton, { id: 'one' });
 		render(FloatingButton, { id: 'two' });
 		await update();
-		expect(read.mock.calls.map(([key]) => key)).toEqual([
-			'monster-button-position-one',
-			'monster-button-position-two'
-		]);
+		expect(read.mock.calls.map(([key]) => key)).toEqual(['monster-button-position-one', 'monster-button-position-two']);
 	});
 	it('honors disabled links and handles the first legitimate click before 500ms', async () => {
 		vi.spyOn(performance, 'now').mockReturnValue(100);
@@ -215,9 +207,7 @@ describe('floating buttons, avatars and accordions', () => {
 		expect(target.querySelector('img')!.alt).toBe('Alice');
 	});
 	it('uses an empty alternative for a decorative avatar', () => {
-		expect(
-			render(Avatar, { type: 'image', imageUrl: 'photo.jpg' }).target.querySelector('img')!.alt
-		).toBe('');
+		expect(render(Avatar, { type: 'image', imageUrl: 'photo.jpg' }).target.querySelector('img')!.alt).toBe('');
 	});
 	it('allows a legacy initially open accordion item to close', async () => {
 		const changed = vi.fn();
@@ -241,12 +231,9 @@ describe('floating buttons, avatars and accordions', () => {
 		const first = render(AccordionFixture, { defaults: ['one'] });
 		const second = render(AccordionFixture, { defaults: ['one'] });
 		await update();
-		const targets = [first, second].map(({ target }) =>
-			target.querySelector('button')!.getAttribute('aria-controls')
-		);
+		const targets = [first, second].map(({ target }) => target.querySelector('button')!.getAttribute('aria-controls'));
 		expect(targets[0]).not.toBe(targets[1]);
-		for (const id of targets)
-			expect(document.getElementById(id!)?.getAttribute('role')).toBe('region');
+		for (const id of targets) expect(document.getElementById(id!)?.getAttribute('role')).toBe('region');
 	});
 });
 
@@ -347,15 +334,9 @@ describe('toast and timer ownership', () => {
 		expect(cancelled).not.toHaveBeenCalled();
 	});
 	it('allows accessible timer/spinner labels while hiding decorative instances', () => {
+		expect(render(Spinner, { ariaLabel: 'Loading' }).target.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Loading');
 		expect(
-			render(Spinner, { ariaLabel: 'Loading' })
-				.target.querySelector('[role="status"]')
-				?.getAttribute('aria-label')
-		).toBe('Loading');
-		expect(
-			render(CircularTimer, { duration: 2000, ariaLabel: 'Remaining' })
-				.target.querySelector('[role="timer"]')
-				?.getAttribute('aria-label')
+			render(CircularTimer, { duration: 2000, ariaLabel: 'Remaining' }).target.querySelector('[role="timer"]')?.getAttribute('aria-label')
 		).toContain('Remaining');
 		expect(render(Spinner, {}).target.firstElementChild?.getAttribute('aria-hidden')).toBe('true');
 	});
@@ -443,23 +424,14 @@ describe('blocking overlays and keyboard focus', () => {
 		document.body.append(root);
 		root.innerHTML =
 			'<button id="zero">Zero</button><button id="two" tabindex="2">Two</button><button id="one" tabindex="1">One</button><details><summary id="summary">Summary</summary><button id="hidden">Hidden</button></details><div id="editor" contenteditable>Text</div><input id="unchecked" type="radio" name="group"><input id="checked" type="radio" name="group" checked>';
-		expect(getTabbableElements(root).map((node) => node.id)).toEqual([
-			'one',
-			'two',
-			'zero',
-			'summary',
-			'editor',
-			'checked'
-		]);
+		expect(getTabbableElements(root).map((node) => node.id)).toEqual(['one', 'two', 'zero', 'summary', 'editor', 'checked']);
 	});
 	it('traps document Tab events inside an otherwise empty loader dialog', async () => {
 		const { target } = render(Loader, {});
 		showLoader();
 		await update();
 		const dialog = target.querySelector<HTMLElement>('[role="dialog"]')!;
-		document.dispatchEvent(
-			new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true })
-		);
+		document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
 		expect(document.activeElement).toBe(dialog);
 	});
 });

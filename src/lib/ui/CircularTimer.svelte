@@ -51,9 +51,7 @@
 	};
 
 	const effectiveDuration = $derived(durationMs ?? duration);
-	const normalizedDuration = $derived(
-		Number.isFinite(effectiveDuration) && effectiveDuration > 0 ? effectiveDuration : 0
-	);
+	const normalizedDuration = $derived(Number.isFinite(effectiveDuration) && effectiveDuration > 0 ? effectiveDuration : 0);
 	const pixelSize = $derived(sizes[size]);
 	const strokeWidth = $derived(strokes[size]);
 	const center = $derived(pixelSize / 2);
@@ -126,36 +124,18 @@
 	class={cssClass}
 	style={`--fs-timer:${timeLeft[size]}; ${style ?? ''}`}
 	role={(rest['aria-label'] ?? ariaLabel) ? 'timer' : undefined}
-	aria-label={(rest['aria-label'] ?? ariaLabel)
-		? `${rest['aria-label'] ?? ariaLabel}: ${Math.ceil(remainingTime / 1000)} s`
-		: undefined}
+	aria-label={(rest['aria-label'] ?? ariaLabel) ? `${rest['aria-label'] ?? ariaLabel}: ${Math.ceil(remainingTime / 1000)} s` : undefined}
 	aria-live="off"
-	aria-hidden={!(rest['aria-label'] ?? ariaLabel)}
->
+	aria-hidden={!(rest['aria-label'] ?? ariaLabel)}>
 	<div class="circular-progress-timer">
 		<svg
 			width={sizes[size]}
 			height={sizes[size]}
 			class="progress-ring"
 			aria-hidden="true"
-			style={`--stroke-dashoffset:${strokeDshOffset}px; --circumference:${circumference}px;`}
-		>
-			<circle
-				cx={center}
-				cy={center}
-				r={radius}
-				stroke-width={strokes[size]}
-				fill="transparent"
-				class="progress-ring__background"
-			/>
-			<circle
-				cx={center}
-				cy={center}
-				r={radius}
-				stroke-width={strokes[size]}
-				fill="transparent"
-				class="progress-ring__progress"
-			/>
+			style={`--stroke-dashoffset:${strokeDshOffset}px; --circumference:${circumference}px;`}>
+			<circle cx={center} cy={center} r={radius} stroke-width={strokes[size]} fill="transparent" class="progress-ring__background" />
+			<circle cx={center} cy={center} r={radius} stroke-width={strokes[size]} fill="transparent" class="progress-ring__progress" />
 		</svg>
 		<div class="timer" style={`display:${withNumericTimer ? 'flex' : 'none'};`}>
 			<span class="remaining-time">{(remainingTime / 1000).toFixed(1)}</span>

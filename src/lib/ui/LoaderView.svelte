@@ -15,14 +15,9 @@
 		message?: string;
 		progress?: number;
 		status?: string;
-		dialogProps?: Omit<
-			HTMLAttributes<HTMLDivElement>,
-			'children' | 'role' | 'aria-modal' | 'aria-busy' | 'tabindex' | 'aria-labelledby'
-		>;
+		dialogProps?: Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'role' | 'aria-modal' | 'aria-busy' | 'tabindex' | 'aria-labelledby'>;
 	} = $props();
-	const normalizedProgress = $derived(
-		Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0
-	);
+	const normalizedProgress = $derived(Number.isFinite(progress) ? Math.min(100, Math.max(0, progress)) : 0);
 	import { untrack } from 'svelte';
 	import { acquireScrollLock, registerOverlay } from '../utils/overlays.svelte.ts';
 	let overlay: HTMLDivElement | null = $state(null);
@@ -45,12 +40,7 @@
 </script>
 
 {#if open}
-	<div
-		{...rest}
-		bind:this={overlay}
-		class={['loader-overlay', cssClass]}
-		transition:fade={{ duration: 150, easing: (t) => t * (2 - t) }}
-	>
+	<div {...rest} bind:this={overlay} class={['loader-overlay', cssClass]} transition:fade={{ duration: 150, easing: (t) => t * (2 - t) }}>
 		<div
 			{...dialogProps}
 			bind:this={dialog}
@@ -60,8 +50,7 @@
 			aria-labelledby={titleId}
 			aria-busy="true"
 			tabindex="-1"
-			transition:fly={{ y: 20, duration: 400 }}
-		>
+			transition:fly={{ y: 20, duration: 400 }}>
 			<div class="spinner" aria-hidden="true"></div>
 			<h4 id={titleId}>{message}</h4>
 			<div
@@ -70,8 +59,7 @@
 				aria-label={message}
 				aria-valuemin="0"
 				aria-valuemax="100"
-				aria-valuenow={normalizedProgress}
-			>
+				aria-valuenow={normalizedProgress}>
 				<div class="progress-fill" style="width: {normalizedProgress}%"></div>
 			</div>
 			<p class="status" role="status" aria-live="polite">{status}</p>
@@ -164,12 +152,7 @@
 		left: 0;
 		right: 0;
 		bottom: 0;
-		background: linear-gradient(
-			90deg,
-			transparent,
-			oklch(from var(--sc-color-surface) l c h / 0.4),
-			transparent
-		);
+		background: linear-gradient(90deg, transparent, oklch(from var(--sc-color-surface) l c h / 0.4), transparent);
 		animation: shimmer 2s infinite;
 	}
 

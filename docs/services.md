@@ -36,8 +36,7 @@ type ApiResponseError<TCode extends string = string> = {
 };
 type ApiHttpResponse<T, TCode extends string = string> = ApiResponseOk<T> | ApiResponseError<TCode>;
 type ApiQueuedResponse = { error: false; queued: true };
-type ApiResponse<T, TCode extends string = string> =
-	(ApiResponseOk<T> & { queued?: false }) | ApiResponseError<TCode> | ApiQueuedResponse;
+type ApiResponse<T, TCode extends string = string> = (ApiResponseOk<T> & { queued?: false }) | ApiResponseError<TCode> | ApiQueuedResponse;
 ```
 
 The built-in parser requires a JSON content type and a boolean `error` field for
@@ -191,11 +190,7 @@ const api = new ApiClient({
 });
 
 async function saveNote() {
-	const result = await api.post<{ id: string }>(
-		'/notes',
-		{ text: 'Draft' },
-		{ queueIfOffline: true }
-	);
+	const result = await api.post<{ id: string }>('/notes', { text: 'Draft' }, { queueIfOffline: true });
 	if (result.error) console.error(result.message);
 	else if (result.queued) console.log('Stored for later replay');
 	else console.log('Saved', result.data.id);
@@ -328,8 +323,9 @@ Handle asynchronous work/errors inside your callback.
 	disabled={socket.state.status !== 'open'}
 	onclick={() => {
 		socket.send('ping', { sentAt: Date.now() });
-	}}>Ping</button
->
+	}}>
+	Ping
+</button>
 ```
 
 `state` contains `status: SocketStatus`, `attempts: number`, `error: string | null`.

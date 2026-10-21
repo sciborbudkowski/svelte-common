@@ -7,10 +7,8 @@ import { svelte } from '@sveltejs/vite-plugin-svelte';
 
 // Build real consumer entries through package exports, with the same compiler as apps.
 const workspace = await mkdtemp(resolve('.svelte-kit/bundle-consumers-'));
-const heavyDependencies =
-	/node_modules\/(gsap|date-fns|marked|isomorphic-dompurify|dompurify|jsdom)\//;
-const unrelatedLibraryParts =
-	/\/dist\/(?:services\/|stores\/|ui\/(?:Carousel|Dialog|Modal|ToastStack|Loader)(?:\.|\/)|ui\/internal\/)/;
+const heavyDependencies = /node_modules\/(gsap|date-fns|marked|isomorphic-dompurify|dompurify|jsdom)\//;
+const unrelatedLibraryParts = /\/dist\/(?:services\/|stores\/|ui\/(?:Carousel|Dialog|Modal|ToastStack|Loader)(?:\.|\/)|ui\/internal\/)/;
 const cases = [
 	{
 		name: 'Avatar subpath',
@@ -59,34 +57,18 @@ try {
 				.map(([id]) => id.replaceAll('\\', '/'))
 		);
 		assert(modules.length > 0, `${sample.name}: no rendered modules to inspect`);
-		assert(
-			!modules.some((id) => heavyDependencies.test(id)),
-			`${sample.name}: unrelated heavy dependency included`
-		);
+		assert(!modules.some((id) => heavyDependencies.test(id)), `${sample.name}: unrelated heavy dependency included`);
 		if (!sample.allowServices)
-			assert(
-				!modules.some((id) => unrelatedLibraryParts.test(id)),
-				`${sample.name}: unrelated library feature included`
-			);
-		if (!sample.expectSvelte)
-			assert(
-				!modules.some((id) => /node_modules\/svelte\//.test(id)),
-				`${sample.name}: Svelte runtime included`
-			);
-		const stylesheets = outputs.filter(
-			(output) => output.type === 'asset' && output.fileName.endsWith('.css')
-		);
+			assert(!modules.some((id) => unrelatedLibraryParts.test(id)), `${sample.name}: unrelated library feature included`);
+		if (!sample.expectSvelte) assert(!modules.some((id) => /node_modules\/svelte\//.test(id)), `${sample.name}: Svelte runtime included`);
+		const stylesheets = outputs.filter((output) => output.type === 'asset' && output.fileName.endsWith('.css'));
 		const css = stylesheets.map((output) => String(output.source)).join('\n');
-		assert(
-			stylesheets.length === 0 || sample.expectSvelte || sample.allowCss,
-			`${sample.name}: stylesheet included in a utility bundle`
-		);
+		assert(stylesheets.length === 0 || sample.expectSvelte || sample.allowCss, `${sample.name}: stylesheet included in a utility bundle`);
 		assert(
 			!/\.(?:toast-stack|modal-backdrop|modern-carousel|switch|grid-2x2)\b/.test(css),
 			`${sample.name}: unrelated component/helper styles included`
 		);
-		if (sample.allowCss)
-			assert(css.includes('button') && css.includes('--sc-color-brand'), 'Selected CSS missing');
+		if (sample.allowCss) assert(css.includes('button') && css.includes('--sc-color-brand'), 'Selected CSS missing');
 		const bytes = chunks.reduce((sum, chunk) => sum + Buffer.byteLength(chunk.code), 0);
 		const gzipBytes = chunks.reduce((sum, chunk) => sum + gzipSync(chunk.code).byteLength, 0);
 		console.log(

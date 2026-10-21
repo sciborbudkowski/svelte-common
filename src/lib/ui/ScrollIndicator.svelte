@@ -170,13 +170,8 @@
             --scroll-indicator-show-duration: ${showDuration}ms;
             --scroll-indicator-hide-duration: ${hideDuration}ms;
             ${style ?? ''}
-        `}
-	>
-		<div
-			class="scroll-indicator-thumb"
-			style:height={`${thumbHeight}px`}
-			style:transform={`translateY(${thumbTop}px)`}
-		></div>
+        `}>
+		<div class="scroll-indicator-thumb" style:height={`${thumbHeight}px`} style:transform={`translateY(${thumbTop}px)`}></div>
 	</div>
 {/if}
 
@@ -186,10 +181,7 @@
 		position: fixed;
 		z-index: var(--sc-scroll-indicator-z-index, 10000);
 		border-radius: 999px;
-		background-color: var(
-			--sc-scroll-indicator-track,
-			oklch(from var(--sc-color-text) l c h / 0.08)
-		);
+		background-color: var(--sc-scroll-indicator-track, oklch(from var(--sc-color-text) l c h / 0.08));
 		pointer-events: none;
 		opacity: 0;
 		will-change: opacity;
@@ -207,10 +199,7 @@
 		inset: 0 0 auto;
 		width: 100%;
 		border-radius: inherit;
-		background-color: var(
-			--sc-scroll-indicator-thumb,
-			oklch(from var(--sc-color-text) l c h / 0.45)
-		);
+		background-color: var(--sc-scroll-indicator-thumb, oklch(from var(--sc-color-text) l c h / 0.45));
 		will-change: transform;
 		transition: height 120ms ease;
 	}

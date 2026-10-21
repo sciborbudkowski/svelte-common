@@ -8,10 +8,7 @@ import { Gps } from '../stores/gps.svelte.js';
 describe('SSR', () => {
 	it('storage i GPS działają bez window/localStorage/navigator', async () => {
 		const descriptors = new Map(
-			['window', 'localStorage', 'navigator'].map((name) => [
-				name,
-				Object.getOwnPropertyDescriptor(globalThis, name)
-			])
+			['window', 'localStorage', 'navigator'].map((name) => [name, Object.getOwnPropertyDescriptor(globalThis, name)])
 		);
 
 		for (const name of descriptors.keys()) {

@@ -24,19 +24,8 @@
 	import ToastStackView from '$lib/ui/ToastStackView.svelte';
 	import SizeView from '$lib/debug/SizeView.svelte';
 	import { themeState, setTheme, type ThemePreference } from '$lib/stores/theme.svelte.js';
-	import {
-		openModal,
-		closeModal,
-		openAlertModal,
-		closeAlertModal,
-		requestConfirmation
-	} from '$lib/stores/modals.js';
-	import {
-		showToast,
-		clearToasts,
-		type UIToast,
-		type UIToastType
-	} from '$lib/stores/toaststack.svelte.js';
+	import { openModal, closeModal, openAlertModal, closeAlertModal, requestConfirmation } from '$lib/stores/modals.js';
+	import { showToast, clearToasts, type UIToast, type UIToastType } from '$lib/stores/toaststack.svelte.js';
 	import { showLoaderSequence, hideLoader } from '$lib/stores/loader.svelte.js';
 	import type { Slide } from '$lib/ui/Carousel.svelte';
 	import type { OpenChangeDetails } from '$lib/ui/contracts.js';
@@ -131,10 +120,7 @@
 		confirming = true;
 		try {
 			const accepted = await requestConfirmation('Apply these demonstration settings?');
-			if (!disposed)
-				confirmationMessage = accepted
-					? 'Confirmed. Settings applied.'
-					: 'Cancelled. Settings kept.';
+			if (!disposed) confirmationMessage = accepted ? 'Confirmed. Settings applied.' : 'Cancelled. Settings kept.';
 		} finally {
 			if (!disposed) confirming = false;
 		}
@@ -230,26 +216,24 @@
 	<title>svelte-common · Component playground</title>
 	<meta
 		name="description"
-		content="Interactive Svelte 5 component examples, dialogs, feedback, shared styles and CSS helpers from svelte-common."
-	/>
+		content="Interactive Svelte 5 component examples, dialogs, feedback, shared styles and CSS helpers from svelte-common." />
 </svelte:head>
 
 <a class="skip-link" href="#main">Skip to examples</a>
 <div class="playground">
 	<header class="site-header">
-		<a class="wordmark" href="#main"
-			><span class="brand-mark" aria-hidden="true">sc</span>svelte-common</a
-		>
+		<a class="wordmark" href="#main">
+			<span class="brand-mark" aria-hidden="true">sc</span>
+			svelte-common
+		</a>
 		<div class="header-actions">
 			<span class="version">Svelte 5</span>
 			<fieldset class="theme-picker">
 				<legend class="sr-only">Color theme</legend>
 				{#each themeOptions as preference (preference)}
-					<button
-						type="button"
-						aria-pressed={themeState.preference === preference}
-						onclick={() => setTheme(preference)}>{preference}</button
-					>
+					<button type="button" aria-pressed={themeState.preference === preference} onclick={() => setTheme(preference)}>
+						{preference}
+					</button>
 				{/each}
 			</fieldset>
 		</div>
@@ -258,16 +242,23 @@
 		<section class="hero" aria-labelledby="page-title">
 			<div>
 				<p class="eyebrow">THE COMPONENT PLAYGROUND</p>
-				<h1 id="page-title">A little common ground<br />for your next interface.</h1>
+				<h1 id="page-title">
+					A little common ground
+					<br />
+					for your next interface.
+				</h1>
 				<p class="hero-description">
-					Explore the components, try their interactions, and see what a few shared CSS classes can
-					do. Everything here runs on svelte-common.
+					Explore the components, try their interactions, and see what a few shared CSS classes can do. Everything here runs on
+					svelte-common.
 				</p>
 			</div>
 			<div class="hero-note">
-				<span class="status-dot" aria-hidden="true"></span><span
-					>Interactive examples<br /><small>Light, dark, and your own state</small></span
-				>
+				<span class="status-dot" aria-hidden="true"></span>
+				<span>
+					Interactive examples
+					<br />
+					<small>Light, dark, and your own state</small>
+				</span>
 			</div>
 		</section>
 		<nav class="section-nav" aria-label="Example sections">
@@ -288,17 +279,11 @@
 						<h3>Avatar</h3>
 						<span class="tag">presentation</span>
 					</div>
-					<p class="description">
-						Initials, images and mixed content, from extra small to extra large.
-					</p>
+					<p class="description">Initials, images and mixed content, from extra small to extra large.</p>
 					<div class="preview avatar-preview">
 						{#each avatarSizes as size (size)}<div class="sample">
-								<Avatar
-									initials="SC"
-									{size}
-									backgroundColor="var(--sc-color-brand)"
-									aria-label={`Initials avatar, ${size}`}
-								/><span>{size}</span>
+								<Avatar initials="SC" {size} backgroundColor="var(--sc-color-brand)" aria-label={`Initials avatar, ${size}`} />
+								<span>{size}</span>
 							</div>{/each}
 					</div>
 					<div class="avatar-modes">
@@ -306,10 +291,8 @@
 							type="mixed"
 							initials="AB"
 							imageUrl={portrait}
-							aria-label="Mixed avatar"
-						/><Avatar aria-label="Custom fallback">{#snippet fallback()}?{/snippet}</Avatar><span
-							class="text-muted">Image · mixed · fallback</span
-						>
+							aria-label="Mixed avatar" /><Avatar aria-label="Custom fallback">{#snippet fallback()}?{/snippet}</Avatar>
+						<span class="text-muted">Image · mixed · fallback</span>
 					</div>
 					<details class="code-example">
 						<summary>Usage</summary>
@@ -321,16 +304,11 @@
 						<h3>Spinner</h3>
 						<span class="tag">feedback</span>
 					</div>
-					<p class="description">
-						The same loading indicator in five sizes. Label it when it conveys status.
-					</p>
+					<p class="description">The same loading indicator in five sizes. Label it when it conveys status.</p>
 					<div class="preview spinner-preview">
 						{#each spinnerSizes as size (size)}<div class="sample">
-								<Spinner
-									width={`${size}px`}
-									height={`${size}px`}
-									aria-label={`Loading, ${size} pixels`}
-								/><span>{size}</span>
+								<Spinner width={`${size}px`} height={`${size}px`} aria-label={`Loading, ${size} pixels`} />
+								<span>{size}</span>
 							</div>{/each}
 					</div>
 					<details class="code-example">
@@ -343,26 +321,19 @@
 						<h3>CollapsibleCard</h3>
 						<span class="tag">controlled</span>
 					</div>
-					<p class="description">
-						The parent decides whether to accept a change. Switch on the lock to try rejecting one.
-					</p>
+					<p class="description">The parent decides whether to accept a change. Switch on the lock to try rejecting one.</p>
 					<div class="preview block-preview">
-						<CollapsibleCard
-							open={cardOpen}
-							onOpenChange={changeCard}
-							showMoreLabel="Show details"
-							showLessLabel="Hide details"
-						>
+						<CollapsibleCard open={cardOpen} onOpenChange={changeCard} showMoreLabel="Show details" showLessLabel="Hide details">
 							{#snippet visibleContent()}<strong>A little more information</strong>{/snippet}
 							{#snippet hiddenContent()}<p class="expanded-copy">
-									This content follows the accepted open prop. A rejected toggle leaves it closed or
-									open exactly as it was.
+									This content follows the accepted open prop. A rejected toggle leaves it closed or open exactly as it was.
 								</p>{/snippet}
 						</CollapsibleCard>
 					</div>
-					<label class="switch"
-						><input type="checkbox" bind:checked={rejectCardChanges} />Reject toggle requests</label
-					>
+					<label class="switch">
+						<input type="checkbox" bind:checked={rejectCardChanges} />
+						Reject toggle requests
+					</label>
 					<p class="readout" role="status">{cardMessage} · open = {String(cardOpen)}</p>
 					<details class="code-example">
 						<summary>Usage</summary>
@@ -381,36 +352,28 @@
 							{multiple}
 							onValueChange={(next) => {
 								accordionValue = next;
-							}}
-						>
-							<AccordionItem id="delivery" title="Delivery" icon="plus"
-								><p class="expanded-copy">
-									Reusable components with shared styles, typed props and accessible controls.
-								</p></AccordionItem
-							>
-							<AccordionItem id="returns" title="Returns" icon="plus"
-								><p class="expanded-copy">
-									State belongs to the parent when value is supplied. Defaults initialize local
-									state only.
-								</p></AccordionItem
-							>
-							<AccordionItem id="support" title="Support" icon="plus"
-								><p class="expanded-copy">
-									Root attributes and part props let each application adapt the presentation.
-								</p></AccordionItem
-							>
+							}}>
+							<AccordionItem id="delivery" title="Delivery" icon="plus">
+								<p class="expanded-copy">Reusable components with shared styles, typed props and accessible controls.</p>
+							</AccordionItem>
+							<AccordionItem id="returns" title="Returns" icon="plus">
+								<p class="expanded-copy">State belongs to the parent when value is supplied. Defaults initialize local state only.</p>
+							</AccordionItem>
+							<AccordionItem id="support" title="Support" icon="plus">
+								<p class="expanded-copy">Root attributes and part props let each application adapt the presentation.</p>
+							</AccordionItem>
 						</Accordion>
 					</div>
-					<label class="switch"
-						><input
+					<label class="switch">
+						<input
 							type="checkbox"
 							checked={multiple}
 							onchange={(event) => {
 								multiple = event.currentTarget.checked;
 								if (!multiple) accordionValue = accordionValue.slice(0, 1);
-							}}
-						/>Allow multiple panels</label
-					>
+							}} />
+						Allow multiple panels
+					</label>
 					<p class="readout">Selected: {accordionValue.join(', ') || 'none'}</p>
 					<details class="code-example">
 						<summary>Usage</summary>
@@ -434,27 +397,20 @@
 						<h3>Dialogs</h3>
 						<span class="tag">local + managed</span>
 					</div>
-					<p class="description">
-						Explore a controlled Dialog, local defaults, and both store-backed adapters.
-					</p>
+					<p class="description">Explore a controlled Dialog, local defaults, and both store-backed adapters.</p>
 					<div class="preview button-preview">
-						<button type="button" class="brand" onclick={() => (dialogOpen = true)}
-							>Controlled dialog</button
-						>
+						<button type="button" class="brand" onclick={() => (dialogOpen = true)}>Controlled dialog</button>
 						<button
 							type="button"
 							class="outline"
 							onclick={() => {
 								localDialogKey++;
 								localDialogOpen = true;
-							}}>Local dialog</button
-						>
-						<button type="button" class="outline" onclick={() => openModal('demo-legacy')}
-							>Legacy Modal</button
-						>
-						<button type="button" class="outline" onclick={() => openModal('demo-managed')}
-							>ManagedModal</button
-						>
+							}}>
+							Local dialog
+						</button>
+						<button type="button" class="outline" onclick={() => openModal('demo-legacy')}>Legacy Modal</button>
+						<button type="button" class="outline" onclick={() => openModal('demo-managed')}>ManagedModal</button>
 					</div>
 					<p class="readout" role="status">{dialogMessage}</p>
 					<details class="code-example">
@@ -467,25 +423,15 @@
 						<h3>Alert & confirmation</h3>
 						<span class="tag">store-backed</span>
 					</div>
-					<p class="description">
-						Simple shared renderers for messages and promise-based decisions.
-					</p>
+					<p class="description">Simple shared renderers for messages and promise-based decisions.</p>
 					<div class="preview button-preview">
-						<button
-							type="button"
-							class="info"
-							onclick={() => openAlertModal('A simple **informational** alert.', 'info')}
-							>Info alert</button
-						>
-						<button
-							type="button"
-							class="success outline"
-							onclick={() => openAlertModal('Your changes were saved.', 'success')}
-							>Success alert</button
-						>
-						<button type="button" class="brand outline" disabled={confirming} onclick={confirmDemo}
-							>Request confirmation</button
-						>
+						<button type="button" class="info" onclick={() => openAlertModal('A simple **informational** alert.', 'info')}>
+							Info alert
+						</button>
+						<button type="button" class="success outline" onclick={() => openAlertModal('Your changes were saved.', 'success')}>
+							Success alert
+						</button>
+						<button type="button" class="brand outline" disabled={confirming} onclick={confirmDemo}>Request confirmation</button>
 					</div>
 					<p class="readout" role="status">{confirmationMessage}</p>
 					<details class="code-example">
@@ -498,15 +444,14 @@
 						<h3>ToastStack</h3>
 						<span class="tag">five variants</span>
 					</div>
-					<p class="description">
-						Try the global queue. Toasts close automatically or can be dismissed by hand.
-					</p>
+					<p class="description">Try the global queue. Toasts close automatically or can be dismissed by hand.</p>
 					<div class="preview button-preview">
 						{#each toastTypes as type (type)}<button
 								type="button"
 								class={type === 'error' ? 'danger outline' : `${type} outline`}
-								onclick={() => toast(type)}>{type}</button
-							>{/each}
+								onclick={() => toast(type)}>
+								{type}
+							</button>{/each}
 					</div>
 					<button type="button" class="link" onclick={clearToasts}>Clear notifications</button>
 					<details class="code-example">
@@ -519,61 +464,41 @@
 						<h3>ToastStackView</h3>
 						<span class="tag">independent</span>
 					</div>
-					<p class="description">
-						This inline collection has its own owner and leaves the global queue alone.
-					</p>
+					<p class="description">This inline collection has its own owner and leaves the global queue alone.</p>
 					<div class="preview block-preview local-toast-preview">
-						{#if localToasts.length === 0}<p class="empty-state">
-								Your local notifications will appear here.
-							</p>{/if}
+						{#if localToasts.length === 0}<p class="empty-state">Your local notifications will appear here.</p>{/if}
 						<ToastStackView
 							items={localToasts}
 							onDismiss={(id) => {
 								localToasts = localToasts.filter((item) => item.id !== id);
 							}}
 							closeLabel="Dismiss local notification"
-							style="position: relative; left: auto; bottom: auto; transform: none; width: 100%; z-index: auto;"
-						/>
+							style="position: relative; left: auto; bottom: auto; transform: none; width: 100%; z-index: auto;" />
 					</div>
-					<button type="button" class="outline" onclick={addLocalToast}
-						>Add local notification</button
-					>
+					<button type="button" class="outline" onclick={addLocalToast}>Add local notification</button>
 				</article>
 				<article class="example-card">
 					<div class="example-heading">
 						<h3>Loader & LoaderView</h3>
 						<span class="tag">progress</span>
 					</div>
-					<p class="description">
-						Run a short store-owned sequence, or open an independent view at a chosen progress.
-					</p>
+					<p class="description">Run a short store-owned sequence, or open an independent view at a chosen progress.</p>
 					<div class="preview button-preview">
-						<button type="button" class="brand" disabled={loaderRunning} onclick={runLoader}
-							>Run loader sequence</button
-						><button type="button" class="outline" onclick={() => (localLoaderOpen = true)}
-							>Open independent loader</button
-						>
+						<button type="button" class="brand" disabled={loaderRunning} onclick={runLoader}>Run loader sequence</button>
+						<button type="button" class="outline" onclick={() => (localLoaderOpen = true)}>Open independent loader</button>
 					</div>
-					<label class="field"
-						>Independent progress: {localProgress}%<input
-							type="range"
-							min="0"
-							max="100"
-							bind:value={localProgress}
-						/></label
-					>
-					<p class="description">
-						The independent view closes after two seconds; the sequence finishes on its own.
-					</p>
+					<label class="field">
+						Independent progress: {localProgress}%
+						<input type="range" min="0" max="100" bind:value={localProgress} />
+					</label>
+					<p class="description">The independent view closes after two seconds; the sequence finishes on its own.</p>
 				</article>
 				<article class="example-card">
 					<div class="example-heading">
 						<h3>Floating controls</h3>
 						<span class="tag">button + link</span>
 					</div>
-					<p class="description">
-						Use native button or link attributes. Show the floating action to try dragging it.
-					</p>
+					<p class="description">Use native button or link attributes. Show the floating action to try dragging it.</p>
 					<div class="preview button-preview">
 						<FloatingButton
 							id="demo-combined"
@@ -581,23 +506,19 @@
 							style="position: relative; inset: auto;"
 							ariaLabel="Combined floating button"
 							onpointerdown={(event) => event.preventDefault()}
-							onclick={() => toast('success')}
-						/>
+							onclick={() => toast('success')} />
 						<FloatingLink
 							id="demo-link"
 							href="#styles"
 							persistPosition={false}
 							style="position: relative; inset: auto;"
 							aria-label="Go to CSS helper examples"
-							onpointerdown={(event) => event.preventDefault()}
-							><span aria-hidden="true">↓</span></FloatingLink
-						>
-						<button
-							type="button"
-							class="outline"
-							onclick={() => (floatingVisible = !floatingVisible)}
-							>{floatingVisible ? 'Hide' : 'Show'} floating action</button
-						>
+							onpointerdown={(event) => event.preventDefault()}>
+							<span aria-hidden="true">↓</span>
+						</FloatingLink>
+						<button type="button" class="outline" onclick={() => (floatingVisible = !floatingVisible)}>
+							{floatingVisible ? 'Hide' : 'Show'} floating action
+						</button>
 					</div>
 					<p class="readout">Dragging is temporary in this demo; no position is saved.</p>
 				</article>
@@ -618,8 +539,8 @@
 					<span class="tag">controlled index</span>
 				</div>
 				<p class="description">
-					Starts paused. Enable rotation or change the parent index. Focus, hover and reduced-motion
-					preferences also pause automatic rotation.
+					Starts paused. Enable rotation or change the parent index. Focus, hover and reduced-motion preferences also pause automatic
+					rotation.
 				</p>
 				<div class="carousel-preview">
 					<Carousel
@@ -646,8 +567,7 @@
 							resumeAction: 'Resume rotation',
 							slide: (index, total) => `${index + 1} of ${total}`,
 							goToSlide: (index) => `Go to slide ${index + 1}`
-						}}
-					>
+						}}>
 						{#snippet slideContent(slide, index)}<div class="custom-slide">
 								<span class="slide-number">{String(index + 1).padStart(2, '0')}</span>
 								<h4>{slide.header}</h4>
@@ -657,21 +577,16 @@
 					</Carousel>
 				</div>
 				<div class="carousel-controls">
-					<label class="field"
-						>Parent index<select
-							value={slideIndex}
-							onchange={(event) => (slideIndex = Number(event.currentTarget.value))}
-							>{#each slides as slide, index (slide.id)}<option value={index}
-									>{index + 1} · {slide.id}</option
-								>{/each}</select
-						></label
-					><label class="switch"
-						><input
-							type="checkbox"
-							checked={!slidePaused}
-							onchange={(event) => (slidePaused = !event.currentTarget.checked)}
-						/>Automatic rotation</label
-					>
+					<label class="field">
+						Parent index
+						<select value={slideIndex} onchange={(event) => (slideIndex = Number(event.currentTarget.value))}>
+							{#each slides as slide, index (slide.id)}<option value={index}>{index + 1} · {slide.id}</option>{/each}
+						</select>
+					</label>
+					<label class="switch">
+						<input type="checkbox" checked={!slidePaused} onchange={(event) => (slidePaused = !event.currentTarget.checked)} />
+						Automatic rotation
+					</label>
 				</div>
 			</article>
 			<div class="demo-grid">
@@ -680,9 +595,7 @@
 						<h3>CircularTimer</h3>
 						<span class="tag">restartable</span>
 					</div>
-					<p class="description">
-						A five-second visual countdown. resetKey restarts the same duration.
-					</p>
+					<p class="description">A five-second visual countdown. resetKey restarts the same duration.</p>
 					<div class="preview timer-preview">
 						{#if timerActive}<CircularTimer
 								size="lg"
@@ -692,13 +605,13 @@
 								aria-label="Five second countdown"
 								onTimeout={() => {
 									timerFinished = true;
-								}}
-							/>{:else}<div class="timer-placeholder">5<span>seconds</span></div>{/if}
+								}} />{:else}<div class="timer-placeholder">
+								5
+								<span>seconds</span>
+							</div>{/if}
 					</div>
 					<div class="button-row">
-						<button type="button" class="brand outline" onclick={startTimer}
-							>{timerActive ? 'Restart' : 'Start'} timer</button
-						>
+						<button type="button" class="brand outline" onclick={startTimer}>{timerActive ? 'Restart' : 'Start'} timer</button>
 						<p class="readout" role="status">
 							{timerFinished ? 'Finished' : timerActive ? 'Counting down' : 'Ready'}
 						</p>
@@ -710,8 +623,7 @@
 						<span class="tag">measurements</span>
 					</div>
 					<p class="description">
-						Scroll the panel to see the hint disappear at the bottom. The custom thumb is visible on
-						desktop pointers.
+						Scroll the panel to see the hint disappear at the bottom. The custom thumb is visible on desktop pointers.
 					</p>
 					<div class="scroll-preview">
 						<!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to focus this scroll container.) -->
@@ -720,15 +632,13 @@
 							bind:this={scrollTarget}
 							tabindex="0"
 							role="region"
-							aria-label="Scrollable demonstration text"
-						>
-							{#each ['A shared vocabulary', 'A clear owner', 'Useful defaults', 'A thoughtful finish'] as title, index (title)}<section
-								>
+							aria-label="Scrollable demonstration text">
+							{#each ['A shared vocabulary', 'A clear owner', 'Useful defaults', 'A thoughtful finish'] as title, index (title)}<section>
 									<span class="eyebrow">0{index + 1}</span>
 									<h4>{title}</h4>
 									<p>
-										Small components become more useful when their props, behavior and styles work
-										together. Keep scrolling to explore the rest of this panel.
+										Small components become more useful when their props, behavior and styles work together. Keep scrolling to explore the
+										rest of this panel.
 									</p>
 								</section>{/each}
 						</div>
@@ -740,12 +650,12 @@
 								bgColor="var(--sc-color-surface)"
 								width="36px"
 								height="36px"
-								style="position: absolute; left: 50%; bottom: 12px;"
-							/>{/if}
+								style="position: absolute; left: 50%; bottom: 12px;" />{/if}
 					</div>
-					<label class="switch"
-						><input type="checkbox" bind:checked={showHint} />Show scroll hint</label
-					>
+					<label class="switch">
+						<input type="checkbox" bind:checked={showHint} />
+						Show scroll hint
+					</label>
 				</article>
 			</div>
 			<div class="debug-row">
@@ -753,9 +663,10 @@
 					<strong>SizeView</strong>
 					<p class="description">Enable the viewport readout, then resize your window.</p>
 				</div>
-				<label class="switch"
-					><input type="checkbox" bind:checked={showSize} />Show viewport size</label
-				>
+				<label class="switch">
+					<input type="checkbox" bind:checked={showSize} />
+					Show viewport size
+				</label>
 			</div>
 		</section>
 
@@ -778,23 +689,22 @@
 						{#each ['brand', 'info', 'success', 'warning', 'danger', 'neutral'] as variant (variant)}<button
 								type="button"
 								class={variant}
-								onclick={() => (selectedButton = variant)}>{variant}</button
-							>{/each}
-						<button type="button" class="brand outline" onclick={() => (selectedButton = 'outline')}
-							>outline</button
-						><button type="button" class="brand xs" onclick={() => (selectedButton = 'xs')}
-							>small</button
-						><button type="button" class="brand xl" onclick={() => (selectedButton = 'xl')}
-							>large</button
-						><button type="button" disabled>disabled</button>
+								onclick={() => (selectedButton = variant)}>
+								{variant}
+							</button>{/each}
+						<button type="button" class="brand outline" onclick={() => (selectedButton = 'outline')}>outline</button>
+						<button type="button" class="brand xs" onclick={() => (selectedButton = 'xs')}>small</button>
+						<button type="button" class="brand xl" onclick={() => (selectedButton = 'xl')}>large</button>
+						<button type="button" disabled>disabled</button>
 					</div>
 					<div class="btn-group">
 						{#each ['One', 'Two', 'Three'] as label (label)}<button
 								type="button"
 								class="outline"
 								aria-pressed={selectedButton === label}
-								onclick={() => (selectedButton = label)}>{label}</button
-							>{/each}
+								onclick={() => (selectedButton = label)}>
+								{label}
+							</button>{/each}
 					</div>
 					<p class="readout" role="status">Last button: {selectedButton}</p>
 					<details class="code-example">
@@ -807,34 +717,33 @@
 						<h3>Forms</h3>
 						<span class="tag">native markup</span>
 					</div>
-					<p class="description">
-						Inputs, switches, radio marks and a range slider. All state stays on this page.
-					</p>
+					<p class="description">Inputs, switches, radio marks and a range slider. All state stays on this page.</p>
 					<form
 						class="form-preview"
 						onsubmit={(event) => {
 							event.preventDefault();
 							formMessage = `${plan} plan · notifications ${notifications ? 'on' : 'off'} · volume ${volume}%${email ? ` · ${email}` : ''}`;
-						}}
-					>
-						<label class="field"
-							>Email<input type="email" placeholder="you@example.com" bind:value={email} /></label
-						>
-						<label class="switch"
-							><input type="checkbox" bind:checked={notifications} />Notifications</label
-						>
+						}}>
+						<label class="field">
+							Email
+							<input type="email" placeholder="you@example.com" bind:value={email} />
+						</label>
+						<label class="switch">
+							<input type="checkbox" bind:checked={notifications} />
+							Notifications
+						</label>
 						<fieldset class="radio-options">
-							<legend>Plan</legend>{#each ['starter', 'team'] as option (option)}<label
-									class="radio"
-									><input type="radio" name="demo-plan" value={option} bind:group={plan} /><span
-										class="radio-mark"
-										aria-hidden="true"
-									></span><span>{option}</span></label
-								>{/each}
+							<legend>Plan</legend>
+							{#each ['starter', 'team'] as option (option)}<label class="radio">
+									<input type="radio" name="demo-plan" value={option} bind:group={plan} />
+									<span class="radio-mark" aria-hidden="true"></span>
+									<span>{option}</span>
+								</label>{/each}
 						</fieldset>
-						<label class="field"
-							>Volume: {volume}%<input type="range" min="0" max="100" bind:value={volume} /></label
-						>
+						<label class="field">
+							Volume: {volume}%
+							<input type="range" min="0" max="100" bind:value={volume} />
+						</label>
 						<button type="submit" class="brand outline">Preview settings</button>
 						<p class="readout" role="status">{formMessage}</p>
 					</form>
@@ -844,21 +753,16 @@
 						<h3>Spacing & layout</h3>
 						<span class="tag">utilities</span>
 					</div>
-					<p class="description">
-						A real grid-2x2 with gap-3, p-3 and br-3. Flex helpers align the row below.
-					</p>
+					<p class="description">A real grid-2x2 with gap-3, p-3 and br-3. Flex helpers align the row below.</p>
 					<div class="preview block-preview">
 						<div class="grid-2x2 gap-3">
-							{#each ['One', 'Two', 'Three', 'Four'] as cell (cell)}<div
-									class="utility-cell p-3 br-3"
-								>
+							{#each ['One', 'Two', 'Three', 'Four'] as cell (cell)}<div class="utility-cell p-3 br-3">
 									{cell}
 								</div>{/each}
 						</div>
 						<div class="flex-r a-center j-content-between gap-2 mt-3">
-							<span class="text-muted">Aligned with flex-r</span><span class="badge utility-badge"
-								>badge</span
-							>
+							<span class="text-muted">Aligned with flex-r</span>
+							<span class="badge utility-badge">badge</span>
 						</div>
 					</div>
 					<details class="code-example">
@@ -871,20 +775,18 @@
 						<h3>Tokens & text</h3>
 						<span class="tag">theme-aware</span>
 					</div>
-					<p class="description">
-						Shared semantic colors follow the theme selected at the top of this page.
-					</p>
+					<p class="description">Shared semantic colors follow the theme selected at the top of this page.</p>
 					<div class="preview token-preview">
-						{#each ['brand', 'info', 'success', 'warning', 'danger'] as color (color)}<div
-								class="swatch"
-							>
-								<span style={`background: var(--sc-color-${color})`}></span><code>{color}</code>
+						{#each ['brand', 'info', 'success', 'warning', 'danger'] as color (color)}<div class="swatch">
+								<span style={`background: var(--sc-color-${color})`}></span>
+								<code>{color}</code>
 							</div>{/each}
 					</div>
 					<div class="text-examples">
-						<span class="text-muted">text-muted</span><span class="text-info">text-info</span><span
-							class="text-success">text-success</span
-						><span class="text-danger">text-danger</span>
+						<span class="text-muted">text-muted</span>
+						<span class="text-info">text-info</span>
+						<span class="text-success">text-success</span>
+						<span class="text-danger">text-danger</span>
 					</div>
 					<details class="code-example">
 						<summary>Tokens</summary>
@@ -898,18 +800,14 @@
 			<div>
 				<p class="eyebrow">05 / TAKE WHAT YOU NEED</p>
 				<h2 id="imports-heading">Start with a single piece.</h2>
-				<p>
-					Import one component, one service, or just the styles your interface uses. Your app
-					doesn’t need this entire playground.
-				</p>
+				<p>Import one component, one service, or just the styles your interface uses. Your app doesn’t need this entire playground.</p>
 			</div>
 			<pre><code>{codeExamples[10]}</code></pre>
 		</section>
 	</main>
 	<footer class="site-footer">
-		<span>svelte-common · Component playground</span><a
-			href="https://github.com/sciborbudkowski/svelte-common">Source & documentation ↗</a
-		>
+		<span>svelte-common · Component playground</span>
+		<a href="https://github.com/sciborbudkowski/svelte-common">Source & documentation ↗</a>
 	</footer>
 </div>
 
@@ -924,10 +822,12 @@
 	onConfirm={async () => {
 		await delay(300);
 		if (!disposed) dialogMessage = `Saved ${dialogName || 'your profile'}`;
-	}}
->
+	}}>
 	{#snippet header()}Edit a profile{/snippet}
-	<label class="field">Name<input bind:value={dialogName} autocomplete="off" /></label>
+	<label class="field">
+		Name
+		<input bind:value={dialogName} autocomplete="off" />
+	</label>
 	<p class="description">Try Save, Cancel, Escape, or clicking the backdrop.</p>
 </Dialog>
 {#if localDialogOpen}{#key localDialogKey}<Dialog
@@ -939,71 +839,51 @@
 			cancelButtonLabel="Cancel"
 			onOpenChange={(next) => {
 				localDialogOpen = next;
-			}}
-			>{#snippet header()}Local state{/snippet}
-			<p>
-				This Dialog owns its open state. Remounting starts a fresh defaultOpen lifetime.
-			</p></Dialog
-		>{/key}{/if}
-<Modal
-	id="demo-legacy"
-	size="narrow"
-	confirmButtonLabel="Done"
-	cancelButtonLabel="Cancel"
-	closeLabel="Close legacy dialog"
-	>{#snippet header()}The existing Modal API{/snippet}
-	<p>openModal('demo-legacy') controls this compatibility adapter.</p></Modal
->
+			}}>
+			{#snippet header()}Local state{/snippet}
+			<p>This Dialog owns its open state. Remounting starts a fresh defaultOpen lifetime.</p>
+		</Dialog>{/key}{/if}
+<Modal id="demo-legacy" size="narrow" confirmButtonLabel="Done" cancelButtonLabel="Cancel" closeLabel="Close legacy dialog">
+	{#snippet header()}The existing Modal API{/snippet}
+	<p>openModal('demo-legacy') controls this compatibility adapter.</p>
+</Modal>
 <ManagedModal
 	modalId="demo-managed"
 	id="demo-managed-dialog"
 	size="narrow"
 	confirmButtonLabel="Done"
 	cancelButtonLabel="Cancel"
-	closeLabel="Close managed dialog"
-	>{#snippet header()}An explicit store adapter{/snippet}
-	<p>The modalId owns store identity. The DOM id can be different.</p></ManagedModal
->
+	closeLabel="Close managed dialog">
+	{#snippet header()}An explicit store adapter{/snippet}
+	<p>The modalId owns store identity. The DOM id can be different.</p>
+</ManagedModal>
 <AlertModal
 	titles={{ info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' }}
 	okLabel="Got it"
-	closeLabel="Close alert"
-/>
-<ConfirmModal
-	title="Confirm your choice"
-	confirmButtonLabel="Apply"
-	cancelButtonLabel="Keep settings"
-	closeLabel="Close confirmation"
-/>
+	closeLabel="Close alert" />
+<ConfirmModal title="Confirm your choice" confirmButtonLabel="Apply" cancelButtonLabel="Keep settings" closeLabel="Close confirmation" />
 <Loader />
 <ToastStack closeLabel="Dismiss notification" />
-{#if localLoaderOpen}<LoaderView
-		open
-		message="Independent progress"
-		progress={localProgress}
-		status="Closing in two seconds"
-	/><span class="sr-only"
-		><CircularTimer
+{#if localLoaderOpen}<LoaderView open message="Independent progress" progress={localProgress} status="Closing in two seconds" />
+	<span class="sr-only">
+		<CircularTimer
 			durationMs={2000}
 			onTimeout={() => {
 				localLoaderOpen = false;
-			}}
-		/></span
-	>{/if}
+			}} />
+	</span>{/if}
 {#if floatingVisible}<FloatingAction
 		id="demo-floating-action"
 		persistPosition={false}
 		aria-label="Show a success notification"
-		onclick={() => toast('success')}
-	/>{/if}
+		onclick={() => toast('success')} />{/if}
 {#if showSize}<SizeView
 		style="position: fixed; z-index: 50;"
 		bottom="1rem"
 		left="1rem"
 		color="var(--sc-color-text)"
 		backgroundColor="var(--sc-color-surface)"
-		borderColor="var(--sc-color-border)"
-	/>{/if}
+		borderColor="var(--sc-color-border)" />{/if}
 
 <style>
 	.playground {

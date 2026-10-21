@@ -1,3 +1,4 @@
+<!-- src/lib/ui/internal/Icon.svelte -->
 <script lang="ts">
 	let { name, class: cssClass = '' }: { name: string; class?: string } = $props();
 	const paths: Record<string, string> = {
@@ -27,8 +28,7 @@
 		stroke-linecap="round"
 		stroke-linejoin="round"
 		aria-hidden="true"
-		focusable="false"
-	>
+		focusable="false">
 		<path d={path} />
 	</svg>
 {:else}

@@ -37,12 +37,8 @@ export class WebSocketClient<T = unknown> {
 
 	constructor(options: WebSocketClientOptions<T>) {
 		this.url = options.url;
-		this.maxReconnectAttempts = Number.isFinite(options.maxReconnectAttempts)
-			? Math.max(0, Math.floor(options.maxReconnectAttempts!))
-			: 10;
-		this.reconnectDelay = Number.isFinite(options.reconnectDelay)
-			? Math.min(30_000, Math.max(0, options.reconnectDelay!))
-			: 1000;
+		this.maxReconnectAttempts = Number.isFinite(options.maxReconnectAttempts) ? Math.max(0, Math.floor(options.maxReconnectAttempts!)) : 10;
+		this.reconnectDelay = Number.isFinite(options.reconnectDelay) ? Math.min(30_000, Math.max(0, options.reconnectDelay!)) : 1000;
 		this.onMessage = options.onMessage;
 		this.onStatusChange = options.onStatusChange;
 		this.debug = options.debug ?? false;
@@ -88,8 +84,7 @@ export class WebSocketClient<T = unknown> {
 		let ws: WebSocket;
 		try {
 			if (typeof WebSocket === 'undefined') throw new Error('WebSocket is unavailable.');
-			if (this.ws?.readyState === WebSocket.OPEN || this.ws?.readyState === WebSocket.CONNECTING)
-				return;
+			if (this.ws?.readyState === WebSocket.OPEN || this.ws?.readyState === WebSocket.CONNECTING) return;
 			const url = new SvelteURL(this.url, window.location.href);
 			if (url.protocol === 'http:') url.protocol = 'ws:';
 			if (url.protocol === 'https:') url.protocol = 'wss:';
@@ -138,8 +133,7 @@ export class WebSocketClient<T = unknown> {
 			this.setStatus('disconnected');
 
 			const intentional =
-				this.intentionallyClosed.has(ws) ||
-				(event.code === 1000 && (event.reason === 'DISCONNECT' || event.reason === 'RECONNECT'));
+				this.intentionallyClosed.has(ws) || (event.code === 1000 && (event.reason === 'DISCONNECT' || event.reason === 'RECONNECT'));
 
 			this.intentionallyClosed.delete(ws);
 
@@ -150,8 +144,7 @@ export class WebSocketClient<T = unknown> {
 	}
 
 	send(type: string, payload: unknown): boolean {
-		if (!this.ws || typeof WebSocket === 'undefined' || this.ws.readyState !== WebSocket.OPEN)
-			return false;
+		if (!this.ws || typeof WebSocket === 'undefined' || this.ws.readyState !== WebSocket.OPEN) return false;
 
 		try {
 			this.ws.send(JSON.stringify({ type, payload }));
@@ -191,8 +184,7 @@ export class WebSocketClient<T = unknown> {
 		if (!this.reconnectEnabled || this.reconnectTimeout) return;
 
 		if (this.state.attempts >= this.maxReconnectAttempts) {
-			if (this.debug)
-				console.warn('WebSocket::scheduleReconnect - max reconnect attempts reached.');
+			if (this.debug) console.warn('WebSocket::scheduleReconnect - max reconnect attempts reached.');
 			return;
 		}
 
@@ -218,11 +210,7 @@ export class WebSocketClient<T = unknown> {
 		this.resetVisibilityListener();
 
 		this.visibilityHandler = () => {
-			if (
-				this.reconnectEnabled &&
-				document.visibilityState === 'visible' &&
-				this.ws?.readyState !== WebSocket.OPEN
-			) {
+			if (this.reconnectEnabled && document.visibilityState === 'visible' && this.ws?.readyState !== WebSocket.OPEN) {
 				this.state.attempts = 0;
 				this.clearReconnectTimeout();
 				this.connect();

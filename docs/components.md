@@ -169,8 +169,7 @@ type Slide = {
 	];
 </script>
 
-<Carousel {slides} autoplay={false} ariaLabel="Featured projects" />
-<section id="projects"><h2>Projects</h2></section>
+<Carousel {slides} autoplay={false} ariaLabel="Featured projects" /><section id="projects"><h2>Projects</h2></section>
 ```
 
 Despite its name, `descriptionHtml` goes through `textToHtml`: inline Markdown is
@@ -214,8 +213,7 @@ are forwarded to the wrapper; native aria-label takes precedence over ariaLabel.
 	ariaLabel="Time remaining"
 	onTimeout={() => {
 		finished = true;
-	}}
-/>
+	}} />
 {#if finished}<p>Time is up.</p>{/if}
 ```
 
@@ -312,12 +310,7 @@ The combined FloatingButton remains available for existing callers.
 	import { FloatingButton, openAlertModal } from 'svelte-common';
 </script>
 
-<FloatingButton
-	id="help-action"
-	ariaLabel="Help"
-	icon="info"
-	onclick={() => openAlertModal('Contact support.')}
-/>
+<FloatingButton id="help-action" ariaLabel="Help" icon="info" onclick={() => openAlertModal('Contact support.')} />
 ```
 
 Dragging starts after a 4-pixel pointer movement, clamps the button to the viewport,

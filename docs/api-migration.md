@@ -44,7 +44,10 @@ need exact agreement between parent state and displayed state.
 	let locked = $state(false);
 </script>
 
-<label><input type="checkbox" bind:checked={locked} /> Reject toggle requests</label>
+<label>
+	<input type="checkbox" bind:checked={locked} />
+	 Reject toggle requests
+</label>
 <CollapsibleCard
 	id="details"
 	open={expanded}
@@ -52,8 +55,7 @@ need exact agreement between parent state and displayed state.
 		if (!locked) expanded = next;
 	}}
 	class="account-card"
-	triggerProps={{ class: 'custom-trigger' }}
->
+	triggerProps={{ class: 'custom-trigger' }}>
 	{#snippet visibleContent()}<p>Account summary</p>{/snippet}
 	{#snippet hiddenContent()}<p>Additional details</p>{/snippet}
 	{#snippet trigger(state)}{state.open ? 'Hide details' : 'Show details'}{/snippet}
@@ -92,8 +94,7 @@ label defaults remain supported.
 	value={selected}
 	onValueChange={(next) => {
 		selected = next;
-	}}
->
+	}}>
 	<AccordionItem id="delivery" title="Delivery">Delivery information</AccordionItem>
 	<AccordionItem id="returns" title="Returns">Return information</AccordionItem>
 </Accordion>
@@ -128,8 +129,7 @@ onOpenChange for controlled ownership.
 	aria-label="Review changes"
 	closeLabel="Close"
 	confirmButtonLabel="Confirm"
-	cancelButtonLabel="Cancel"
->
+	cancelButtonLabel="Cancel">
 	<p>Review the proposed changes.</p>
 </Dialog>
 ```

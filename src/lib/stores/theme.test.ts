@@ -11,15 +11,7 @@ vi.mock('esm-env', async (importOriginal) => {
 	};
 });
 
-import {
-	THEME_STORAGE_KEY,
-	destroyTheme,
-	initializeTheme,
-	setTheme,
-	themeState,
-	toggleTheme,
-	useSystemTheme
-} from './theme.svelte.js';
+import { THEME_STORAGE_KEY, destroyTheme, initializeTheme, setTheme, themeState, toggleTheme, useSystemTheme } from './theme.svelte.js';
 
 describe('theme', () => {
 	let systemDark = false;

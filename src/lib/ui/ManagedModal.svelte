@@ -4,20 +4,9 @@
 	import { modalsState, getModalContext, closeModal } from '../stores/modal.svelte.ts';
 	import { notify, type OpenChangeDetails } from './contracts.ts';
 	type Props = Omit<ComponentProps<typeof Dialog>, 'open' | 'defaultOpen'> & { modalId: string };
-	let {
-		modalId,
-		onConfirm,
-		onCancel,
-		onOpenChange,
-		openingKey,
-		size,
-		fullHeight,
-		...props
-	}: Props = $props();
+	let { modalId, onConfirm, onCancel, onOpenChange, openingKey, size, fullHeight, ...props }: Props = $props();
 	const modal = $derived(modalsState.customModal[modalId]);
-	const context = $derived(
-		getModalContext<{ size?: 'wide' | 'narrow' | 'full'; fullHeight?: boolean }>(modalId)
-	);
+	const context = $derived(getModalContext<{ size?: 'wide' | 'narrow' | 'full'; fullHeight?: boolean }>(modalId));
 	function changed(next: boolean, details: OpenChangeDetails) {
 		if (!next) closeModal(modalId);
 		notify(onOpenChange, next, details);
@@ -38,5 +27,4 @@
 	fullHeight={context?.fullHeight ?? fullHeight}
 	onOpenChange={changed}
 	onConfirm={confirm}
-	onCancel={cancel}
-/>
+	onCancel={cancel} />

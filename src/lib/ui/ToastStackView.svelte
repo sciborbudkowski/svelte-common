@@ -30,10 +30,7 @@
 	function dismiss(id: string, reason: ToastCloseReason = 'dismissed') {
 		notify(onDismiss, id, reason);
 	}
-	function close(
-		event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement },
-		id: string
-	) {
+	function close(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }, id: string) {
 		if (closeButtonProps.disabled) return;
 		closeButtonProps.onclick?.(event);
 		if (!event.defaultPrevented) dismiss(id);
@@ -69,8 +66,7 @@
 		const onUp = () => cleanup();
 
 		const cleanup = () => {
-			if (currentTarget.hasPointerCapture?.(event.pointerId))
-				currentTarget.releasePointerCapture(event.pointerId);
+			if (currentTarget.hasPointerCapture?.(event.pointerId)) currentTarget.releasePointerCapture(event.pointerId);
 			cleanupSwipe = undefined;
 			currentTarget.removeEventListener('pointermove', onMove);
 			currentTarget.removeEventListener('pointerup', onUp);
@@ -99,12 +95,7 @@
 	}
 </script>
 
-<div
-	{...rest}
-	class={['toast-stack', cssClass]}
-	aria-live="polite"
-	aria-relevant="additions removals"
->
+<div {...rest} class={['toast-stack', cssClass]} aria-live="polite" aria-relevant="additions removals">
 	{#each items as t (t.id)}
 		<div
 			{...toastProps}
@@ -116,8 +107,7 @@
 				toastProps.onpointerdown?.(e);
 				if (!e.defaultPrevented) handlePointerDown(e, t.id);
 			}}
-			role="status"
-		>
+			role="status">
 			<div class="icon">
 				{#if icon}{@render icon(t)}{:else if t.icon}
 					<span>{t.icon}</span>
@@ -158,8 +148,7 @@
 					type="button"
 					class={['close', closeButtonProps.class]}
 					aria-label={closeButtonProps['aria-label'] ?? closeLabel}
-					onclick={(e) => close(e, t.id)}
-				>
+					onclick={(e) => close(e, t.id)}>
 					<Icon name="close" />
 				</button>
 			</div>

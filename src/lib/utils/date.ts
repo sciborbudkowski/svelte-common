@@ -1,19 +1,10 @@
 // src/lib/utils/date.ts
-import {
-	formatDistanceToNow,
-	differenceInMinutes,
-	formatDuration,
-	differenceInSeconds
-} from 'date-fns';
+import { formatDistanceToNow, differenceInMinutes, formatDuration, differenceInSeconds } from 'date-fns';
 import { pl } from 'date-fns/locale';
 
 type DateTimeInput = string | number | Date | null | undefined;
 
-export const formatDate = (
-	iso: DateTimeInput,
-	conditionDaysOld = 7,
-	addSuffix = true
-): string | null => {
+export const formatDate = (iso: DateTimeInput, conditionDaysOld = 7, addSuffix = true): string | null => {
 	if (iso == null || iso === '') return null;
 
 	const date = iso instanceof Date ? iso : new Date(iso);

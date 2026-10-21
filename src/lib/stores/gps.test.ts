@@ -25,21 +25,13 @@ describe('Gps', () => {
 		let nextWatchId = 1;
 
 		watchPosition = vi.fn<Geolocation['watchPosition']>(
-			(
-				_success: PositionCallback,
-				_error?: PositionErrorCallback | null,
-				_options?: PositionOptions
-			): number => nextWatchId++
+			(_success: PositionCallback, _error?: PositionErrorCallback | null, _options?: PositionOptions): number => nextWatchId++
 		);
 
 		clearWatch = vi.fn<Geolocation['clearWatch']>((_watchId: number): void => {});
 
 		const getCurrentPosition = vi.fn<Geolocation['getCurrentPosition']>(
-			(
-				_success: PositionCallback,
-				_error?: PositionErrorCallback | null,
-				_options?: PositionOptions
-			): void => {}
+			(_success: PositionCallback, _error?: PositionErrorCallback | null, _options?: PositionOptions): void => {}
 		);
 
 		const geolocation: Geolocation = {

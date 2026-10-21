@@ -1,4 +1,5 @@
-/* Global element and layout styles. */
+/* src/lib/styles/appglobals.css */
+
 @import './tokens.css';
 
 body {

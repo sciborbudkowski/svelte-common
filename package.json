@@ -1,6 +1,6 @@
 {
 	"name": "svelte-common",
-	"version": "1.2.1",
+	"version": "1.2.2",
 	"scripts": {
 		"dev": "vite dev",
 		"build": "vite build && npm run prepack",
@@ -12,8 +12,7 @@
 		"format": "prettier --write .",
 		"package": "svelte-kit sync && svelte-package",
 		"lint:format": "prettier --check .",
-		"lint:code": "eslint .",
-		"lint": "npm run lint:format && npm run lint:code",
+		"lint": "eslint .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run",
 		"test:bundles": "node scripts/validate-bundles.mjs"

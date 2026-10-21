@@ -14,8 +14,7 @@ export type ApiResponseError<TCode extends string = string> = {
 	code?: TCode;
 };
 
-export type ApiHttpResponse<T, TCode extends string = string> =
-	ApiResponseOk<T> | ApiResponseError<TCode>;
+export type ApiHttpResponse<T, TCode extends string = string> = ApiResponseOk<T> | ApiResponseError<TCode>;
 
 export type ApiQueuedResponse = {
 	error: false;
@@ -59,9 +58,7 @@ export interface QueuedApiRequestInit extends ApiRequestInit {
 	queueIfOffline: true;
 }
 
-export type ApiResponseParser<TCode extends string = string> = <T>(
-	response: Response
-) => Promise<ApiHttpResponse<T, TCode>>;
+export type ApiResponseParser<TCode extends string = string> = <T>(response: Response) => Promise<ApiHttpResponse<T, TCode>>;
 
 export interface ApiCacheOptions {
 	adapter: CacheAdapter;
@@ -130,9 +127,7 @@ export interface ApiClientOptions<TCode extends string = string> {
 	};
 }
 
-async function parseEnvelopeResponse<T, TCode extends string = string>(
-	response: Response
-): Promise<ApiHttpResponse<T, TCode>> {
+async function parseEnvelopeResponse<T, TCode extends string = string>(response: Response): Promise<ApiHttpResponse<T, TCode>> {
 	const contentType = response.headers.get('Content-Type') ?? '';
 	if (!contentType.toLowerCase().includes('json')) {
 		return {
@@ -159,12 +154,7 @@ async function parseEnvelopeResponse<T, TCode extends string = string>(
 	if (!response.ok) {
 		return {
 			error: true,
-			message:
-				typeof value?.message === 'string'
-					? value.message
-					: typeof value?.error === 'string'
-						? value.error
-						: 'Request failed.',
+			message: typeof value?.message === 'string' ? value.message : typeof value?.error === 'string' ? value.error : 'Request failed.',
 			code: typeof value?.code === 'string' ? (value.code as TCode) : undefined,
 			data: value?.data,
 			status: response.status
@@ -209,19 +199,14 @@ export class ApiClient<TCode extends string = string> {
 		if (this.cache.scope !== undefined && !scope) return null;
 		const headers = new Headers(init.headers);
 		const privateRequest =
-			init.credentials !== 'omit' ||
-			headers.has('authorization') ||
-			headers.has('cookie') ||
-			headers.has('proxy-authorization');
+			init.credentials !== 'omit' || headers.has('authorization') || headers.has('cookie') || headers.has('proxy-authorization');
 		// Cookies cannot be inspected reliably. Private responses require explicit partitioning.
 		if (privateRequest && !scope && !this.cache.getKey) return null;
 		if (this.cache.getKey) {
 			const key = this.cache.getKey({ url, init });
 			return scope ? JSON.stringify([scope, key]) : key;
 		}
-		const variants = [...headers.entries()].filter(
-			([name]) => !['authorization', 'cookie', 'proxy-authorization'].includes(name)
-		);
+		const variants = [...headers.entries()].filter(([name]) => !['authorization', 'cookie', 'proxy-authorization'].includes(name));
 		return scope || variants.length ? JSON.stringify([scope ?? null, url, variants]) : url;
 	}
 
@@ -232,9 +217,7 @@ export class ApiClient<TCode extends string = string> {
 		this.cache = options.cache;
 		this.offlineQueue = options.offlineQueue;
 
-		this.parser =
-			options.parseResponse ??
-			(async <T>(response: Response) => parseEnvelopeResponse<T, TCode>(response));
+		this.parser = options.parseResponse ?? (async <T>(response: Response) => parseEnvelopeResponse<T, TCode>(response));
 	}
 
 	get<T>(path: string, init: RequestInit = {}): Promise<ApiHttpResponse<T, TCode>> {
@@ -249,39 +232,23 @@ export class ApiClient<TCode extends string = string> {
 	}
 
 	post<T>(path: string, body: unknown, init: QueuedApiRequestInit): Promise<ApiResponse<T, TCode>>;
-	post<T>(
-		path: string,
-		body?: unknown,
-		init?: DirectApiRequestInit
-	): Promise<ApiHttpResponse<T, TCode>>;
+	post<T>(path: string, body?: unknown, init?: DirectApiRequestInit): Promise<ApiHttpResponse<T, TCode>>;
 	post<T>(path: string, body: unknown, init: ApiRequestInit): Promise<ApiResponse<T, TCode>>;
 	post<T>(path: string, body?: unknown, init: ApiRequestInit = {}): Promise<ApiResponse<T, TCode>> {
 		return this.jsonRequest<T>('POST', path, body, init);
 	}
 
 	put<T>(path: string, body: unknown, init: QueuedApiRequestInit): Promise<ApiResponse<T, TCode>>;
-	put<T>(
-		path: string,
-		body?: unknown,
-		init?: DirectApiRequestInit
-	): Promise<ApiHttpResponse<T, TCode>>;
+	put<T>(path: string, body?: unknown, init?: DirectApiRequestInit): Promise<ApiHttpResponse<T, TCode>>;
 	put<T>(path: string, body: unknown, init: ApiRequestInit): Promise<ApiResponse<T, TCode>>;
 	put<T>(path: string, body?: unknown, init: ApiRequestInit = {}): Promise<ApiResponse<T, TCode>> {
 		return this.jsonRequest<T>('PUT', path, body, init);
 	}
 
 	patch<T>(path: string, body: unknown, init: QueuedApiRequestInit): Promise<ApiResponse<T, TCode>>;
-	patch<T>(
-		path: string,
-		body?: unknown,
-		init?: DirectApiRequestInit
-	): Promise<ApiHttpResponse<T, TCode>>;
+	patch<T>(path: string, body?: unknown, init?: DirectApiRequestInit): Promise<ApiHttpResponse<T, TCode>>;
 	patch<T>(path: string, body: unknown, init: ApiRequestInit): Promise<ApiResponse<T, TCode>>;
-	patch<T>(
-		path: string,
-		body?: unknown,
-		init: ApiRequestInit = {}
-	): Promise<ApiResponse<T, TCode>> {
+	patch<T>(path: string, body?: unknown, init: ApiRequestInit = {}): Promise<ApiResponse<T, TCode>> {
 		return this.jsonRequest<T>('PATCH', path, body, init);
 	}
 
@@ -301,11 +268,7 @@ export class ApiClient<TCode extends string = string> {
 		);
 	}
 
-	async downloadAndSave(
-		path: string,
-		init: RequestInit = {},
-		options: DownloadOptions = {}
-	): Promise<ApiDownloadResponse> {
+	async downloadAndSave(path: string, init: RequestInit = {}, options: DownloadOptions = {}): Promise<ApiDownloadResponse> {
 		if (typeof window === 'undefined' || typeof document === 'undefined') {
 			return {
 				error: true,
@@ -322,9 +285,7 @@ export class ApiClient<TCode extends string = string> {
 		if (picker && navigator.userActivation?.isActive !== false) {
 			try {
 				saveHandle = await picker.call(window, {
-					suggestedName: this.sanitizeFilename(
-						options.suggestedName ?? options.fallbackBaseName ?? 'download'
-					)
+					suggestedName: this.sanitizeFilename(options.suggestedName ?? options.fallbackBaseName ?? 'download')
 				});
 			} catch (error) {
 				if (this.isAbortError(error)) return { error: false, cancelled: true };
@@ -383,11 +344,7 @@ export class ApiClient<TCode extends string = string> {
 		try {
 			const contentType = response.headers.get('Content-Type') ?? 'application/octet-stream';
 			const headerFilename = this.parseFilename(response.headers.get('Content-Disposition'));
-			const rawFilename = this.ensureFilename(
-				headerFilename ?? options.suggestedName,
-				contentType,
-				options.fallbackBaseName ?? 'download'
-			);
+			const rawFilename = this.ensureFilename(headerFilename ?? options.suggestedName, contentType, options.fallbackBaseName ?? 'download');
 			const filename = this.sanitizeFilename(rawFilename);
 
 			const blob = await response.blob();
@@ -414,29 +371,13 @@ export class ApiClient<TCode extends string = string> {
 		}
 	}
 
-	private request<T>(
-		path: string,
-		init: RequestInit,
-		queueIfOffline: false
-	): Promise<ApiHttpResponse<T, TCode>>;
+	private request<T>(path: string, init: RequestInit, queueIfOffline: false): Promise<ApiHttpResponse<T, TCode>>;
 
-	private request<T>(
-		path: string,
-		init: RequestInit,
-		queueIfOffline: true
-	): Promise<ApiResponse<T, TCode>>;
+	private request<T>(path: string, init: RequestInit, queueIfOffline: true): Promise<ApiResponse<T, TCode>>;
 
-	private request<T>(
-		path: string,
-		init: RequestInit,
-		queueIfOffline: boolean
-	): Promise<ApiResponse<T, TCode>>;
+	private request<T>(path: string, init: RequestInit, queueIfOffline: boolean): Promise<ApiResponse<T, TCode>>;
 
-	private async request<T>(
-		path: string,
-		init: RequestInit,
-		queueIfOffline: boolean
-	): Promise<ApiResponse<T, TCode>> {
+	private async request<T>(path: string, init: RequestInit, queueIfOffline: boolean): Promise<ApiResponse<T, TCode>> {
 		const method = (init.method ?? 'GET').toUpperCase();
 		const url = this.makeUrl(path);
 
@@ -510,9 +451,7 @@ export class ApiClient<TCode extends string = string> {
 	private isAbortError(error: unknown, signal?: AbortSignal | null): boolean {
 		if (signal?.aborted) return true;
 
-		return (
-			typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError'
-		);
+		return typeof error === 'object' && error !== null && 'name' in error && error.name === 'AbortError';
 	}
 
 	private makeUrl(path: string): string {
@@ -595,11 +534,7 @@ export class ApiClient<TCode extends string = string> {
 		return ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method);
 	}
 
-	private reportCacheError(
-		error: unknown,
-		operation: 'get' | 'set' | 'invalidate',
-		target: string
-	): void {
+	private reportCacheError(error: unknown, operation: 'get' | 'set' | 'invalidate', target: string): void {
 		try {
 			this.cache?.onError?.(error, { operation, target });
 		} catch {
@@ -610,8 +545,7 @@ export class ApiClient<TCode extends string = string> {
 	private parseFilename(cd: string | null): string | undefined {
 		if (!cd) return;
 
-		const m =
-			cd.match(/filename\*\s*=\s*UTF-8''([^;]+)/i) ?? cd.match(/filename\s*=\s*"?([^";]+)"?/i);
+		const m = cd.match(/filename\*\s*=\s*UTF-8''([^;]+)/i) ?? cd.match(/filename\s*=\s*"?([^";]+)"?/i);
 
 		if (!m) return;
 
@@ -682,11 +616,7 @@ export class ApiClient<TCode extends string = string> {
 		);
 	}
 
-	private async saveBlobToDevice(
-		blob: Blob,
-		filename: string,
-		handle: FileSystemFileHandle | null
-	): Promise<void> {
+	private async saveBlobToDevice(blob: Blob, filename: string, handle: FileSystemFileHandle | null): Promise<void> {
 		if (handle) {
 			const writable = await handle.createWritable();
 			try {
@@ -735,11 +665,7 @@ export class ApiClient<TCode extends string = string> {
 		}
 	}
 
-	private prepareOfflineAction(
-		path: string,
-		method: string,
-		init: RequestInit
-	): { action: OfflineAction; init: RequestInit } | null {
+	private prepareOfflineAction(path: string, method: string, init: RequestInit): { action: OfflineAction; init: RequestInit } | null {
 		if (!this.offlineQueue || !this.isQueueableMethod(method)) return null;
 
 		const shouldQueue = this.offlineQueue.shouldQueue?.(path, method) ?? true;

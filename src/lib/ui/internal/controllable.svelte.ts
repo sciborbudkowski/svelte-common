@@ -1,3 +1,4 @@
+// src/lib/ui/internal/controllable.svelte.ts
 import { untrack } from 'svelte';
 import { notify, type ChangeHandler } from '../contracts.ts';
 
@@ -15,8 +16,7 @@ export function createControllableState<T, Details>(options: Options<T, Details>
 	const equals = options.equals ?? Object.is;
 	function read(): T {
 		const supplied = options.value();
-		if ((supplied !== undefined) !== controlled)
-			throw new Error('State ownership cannot change without remounting.');
+		if ((supplied !== undefined) !== controlled) throw new Error('State ownership cannot change without remounting.');
 		return controlled ? (supplied as T) : internal;
 	}
 	return {

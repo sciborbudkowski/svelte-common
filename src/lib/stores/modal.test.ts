@@ -8,12 +8,7 @@ vi.mock('esm-env', async (importOriginal) => {
 	return { ...actual, BROWSER: true };
 });
 
-import {
-	modalStack,
-	registerModal,
-	setModalScrollLockTarget,
-	unregisterModal
-} from './modal.svelte.js';
+import { modalStack, registerModal, setModalScrollLockTarget, unregisterModal } from './modal.svelte.js';
 
 describe('modal scroll locking', () => {
 	afterEach(() => {

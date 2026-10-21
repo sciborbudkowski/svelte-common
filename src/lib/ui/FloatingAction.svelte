@@ -4,13 +4,7 @@
 	import FloatingButton from './FloatingButton.svelte';
 	type Props = Omit<
 		ComponentProps<typeof FloatingButton>,
-		| keyof HTMLAttributes<HTMLElement>
-		| 'href'
-		| 'target'
-		| 'download'
-		| 'rel'
-		| 'hreflang'
-		| 'referrerpolicy'
+		keyof HTMLAttributes<HTMLElement> | 'href' | 'target' | 'download' | 'rel' | 'hreflang' | 'referrerpolicy'
 	> &
 		HTMLButtonAttributes & { id: string };
 	let props: Props = $props();

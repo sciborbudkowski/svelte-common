@@ -5,12 +5,7 @@
 	import { type Snippet } from 'svelte';
 	import type { HTMLAttributes, HTMLAnchorAttributes, HTMLButtonAttributes } from 'svelte/elements';
 	import { createControllableState } from './internal/controllable.svelte.ts';
-	import {
-		notify,
-		type DragPosition,
-		type DragPositionChangeDetails,
-		type ChangeHandler
-	} from './contracts.ts';
+	import { notify, type DragPosition, type DragPositionChangeDetails, type ChangeHandler } from './contracts.ts';
 	import Icon from './internal/Icon.svelte';
 
 	type Position = 'bottom-right' | 'bottom-left' | 'top-right' | 'top-left';
@@ -54,15 +49,7 @@
 		Pick<HTMLAnchorAttributes, 'target' | 'download' | 'rel' | 'hreflang' | 'referrerpolicy'> &
 		Pick<
 			HTMLButtonAttributes,
-			| 'type'
-			| 'name'
-			| 'value'
-			| 'form'
-			| 'formaction'
-			| 'formmethod'
-			| 'formenctype'
-			| 'formnovalidate'
-			| 'formtarget'
+			'type' | 'name' | 'value' | 'form' | 'formaction' | 'formmethod' | 'formenctype' | 'formnovalidate' | 'formtarget'
 		> & {
 			href?: string;
 			dragPosition?: DragPosition | null;
@@ -87,9 +74,7 @@
 	const storageKey = $derived(suppliedStorageKey ?? `monster-button-position-${id}`);
 	const buttonAttrs = $derived(rest as HTMLButtonAttributes);
 	const anchorAttrs = $derived(rest as HTMLAnchorAttributes);
-	const initialDragPosition = untrack(() =>
-		defaultDragPosition ? { ...defaultDragPosition } : null
-	);
+	const initialDragPosition = untrack(() => (defaultDragPosition ? { ...defaultDragPosition } : null));
 	const hasDefaultDragPosition = untrack(() => defaultDragPosition !== undefined);
 	const coordinates = createControllableState<DragPosition | null, DragPositionChangeDetails>({
 		value: () => dragPosition,
@@ -100,9 +85,7 @@
 	let element = $state<HTMLElement>();
 	let dragPreview: DragPosition | null = $state.raw(null);
 	let isDragging = $state(false);
-	const customPosition = $derived(
-		!coordinates.controlled && isDragging ? dragPreview : coordinates.value
-	);
+	const customPosition = $derived(!coordinates.controlled && isDragging ? dragPreview : coordinates.value);
 
 	let storedPosition: StoredPosition | null = null;
 	let pointerId: number | null = null;
@@ -186,8 +169,7 @@
 	}
 
 	function releasePointer(event: PointerEvent & { currentTarget: EventTarget & HTMLElement }) {
-		if (event.currentTarget.hasPointerCapture?.(event.pointerId))
-			event.currentTarget.releasePointerCapture(event.pointerId);
+		if (event.currentTarget.hasPointerCapture?.(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
 		pointerId = null;
 		isDragging = false;
 	}
@@ -202,8 +184,7 @@
 		coordinates.request({ ...proposed }, { reason: 'drag', event });
 		if (!coordinates.controlled) {
 			storedPosition = coordinates.value ? { ...coordinates.value } : null;
-			if (persistPosition && storedPosition)
-				void EphemeralStorage.set(storageKey, storedPosition, POSITION_TTL);
+			if (persistPosition && storedPosition) void EphemeralStorage.set(storageKey, storedPosition, POSITION_TTL);
 		}
 	}
 	function handlePointerCancel(event: PointerEvent & { currentTarget: EventTarget & HTMLElement }) {
@@ -268,8 +249,7 @@
 
 		return () => {
 			window.removeEventListener('resize', handleResize);
-			if (pointerId !== null && element?.hasPointerCapture?.(pointerId))
-				element.releasePointerCapture(pointerId);
+			if (pointerId !== null && element?.hasPointerCapture?.(pointerId)) element.releasePointerCapture(pointerId);
 		};
 	});
 </script>
@@ -294,8 +274,7 @@
 		onpointermove={handlePointerMove}
 		onpointerup={handlePointerUp}
 		onpointercancel={handlePointerCancel}
-		onclick={handleClick}
-	>
+		onclick={handleClick}>
 		{#if children}
 			{@render children()}
 		{:else}
@@ -320,8 +299,7 @@
 		onpointerdown={handlePointerDown}
 		onpointermove={handlePointerMove}
 		onpointerup={handlePointerUp}
-		onpointercancel={handlePointerCancel}
-	>
+		onpointercancel={handlePointerCancel}>
 		{#if children}
 			{@render children()}
 		{:else}

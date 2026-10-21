@@ -42,10 +42,7 @@ interface ModalOptions {
 
 let scrollLockTarget: HTMLElement | null = null;
 // eslint-disable-next-line svelte/prefer-svelte-reactivity -- private focus history does not drive rendering
-const focusHistory = new Map<
-	string,
-	{ dialog: HTMLElement | null; previous: HTMLElement | null }
->();
+const focusHistory = new Map<string, { dialog: HTMLElement | null; previous: HTMLElement | null }>();
 let releaseScrollLock: (() => void) | null = null;
 
 function lockScroll(): void {
@@ -236,8 +233,6 @@ export const closeModal = (modalId: string) => {
 	};
 };
 
-export const getModalContext = <T = unknown>(modalId: string): T | undefined =>
-	modalsState.customModal[modalId]?.context as T | undefined;
+export const getModalContext = <T = unknown>(modalId: string): T | undefined => modalsState.customModal[modalId]?.context as T | undefined;
 
-export const isModalOpen = (modalId: string): boolean =>
-	modalsState.customModal[modalId]?.isOpen ?? false;
+export const isModalOpen = (modalId: string): boolean => modalsState.customModal[modalId]?.isOpen ?? false;

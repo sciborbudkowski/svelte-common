@@ -77,8 +77,7 @@ export class Gps {
 
 	stop(): void {
 		this.generation++;
-		if (this.watchId !== null && browser && 'geolocation' in navigator)
-			navigator.geolocation.clearWatch(this.watchId);
+		if (this.watchId !== null && browser && 'geolocation' in navigator) navigator.geolocation.clearWatch(this.watchId);
 
 		this.watchId = null;
 		this.state.active = false;
@@ -103,8 +102,7 @@ export class Gps {
 			(pos) => {
 				if (generation !== this.generation) return;
 				const now = Date.now();
-				const shouldEmit =
-					this.state.updatedAt === null || now - this.lastEmitedAt >= this.state.intervalMs;
+				const shouldEmit = this.state.updatedAt === null || now - this.lastEmitedAt >= this.state.intervalMs;
 				if (!shouldEmit) return;
 
 				this.state.coords = {

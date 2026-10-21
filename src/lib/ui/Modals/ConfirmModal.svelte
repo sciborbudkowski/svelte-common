@@ -82,8 +82,7 @@
 		else console.error(`Error in ConfirmModal::${action}() - `, error);
 	}}
 	{header}
-	{content}
-/>
+	{content} />
 
 {#snippet header()}{title}{/snippet}
 

@@ -3,12 +3,7 @@
 	import { onMount, untrack, type Snippet } from 'svelte';
 	import type { HTMLAttributes } from 'svelte/elements';
 	import { createControllableState } from './internal/controllable.svelte.ts';
-	import type {
-		ChangeHandler,
-		CarouselIndexChangeDetails,
-		CarouselPauseChangeDetails,
-		ButtonPartProps
-	} from './contracts.ts';
+	import type { ChangeHandler, CarouselIndexChangeDetails, CarouselPauseChangeDetails, ButtonPartProps } from './contracts.ts';
 	import { scrollToTarget } from '../utils/scroll.ts';
 	import { textToHtml } from '../utils/text.ts';
 
@@ -106,11 +101,7 @@
 	});
 	const effectiveTimeout = $derived(autoplayIntervalMs ?? timeout);
 	const DEFAULT_SLIDE_TIMEOUT = 5000;
-	const slideTimeout = $derived(
-		Number.isFinite(effectiveTimeout) && effectiveTimeout > 0
-			? effectiveTimeout
-			: DEFAULT_SLIDE_TIMEOUT
-	);
+	const slideTimeout = $derived(Number.isFinite(effectiveTimeout) && effectiveTimeout > 0 ? effectiveTimeout : DEFAULT_SLIDE_TIMEOUT);
 
 	function normalizeIndex(value: number) {
 		return Number.isFinite(value) ? Math.max(0, Math.min(slides.length - 1, Math.floor(value))) : 0;
@@ -136,24 +127,14 @@
 	let reducedMotion = $state(false);
 	let motionReady = $state(false);
 	const rotating = $derived(
-		autoplay &&
-			!disabled &&
-			motionReady &&
-			!pausedByUser &&
-			!pausedByFocus &&
-			!hovered &&
-			!reducedMotion &&
-			slides.length > 1
+		autoplay && !disabled && motionReady && !pausedByUser && !pausedByFocus && !hovered && !reducedMotion && slides.length > 1
 	);
 	let transitionTimelines: { kill: () => void }[] = [];
 
 	function pauseForFocus(event: FocusEvent): void {
-		if (!(event.target instanceof Element) || !event.target.closest('.mc-rotation-control'))
-			pausedByFocus = true;
+		if (!(event.target instanceof Element) || !event.target.closest('.mc-rotation-control')) pausedByFocus = true;
 	}
-	function toggleRotation(
-		event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }
-	): void {
+	function toggleRotation(event: MouseEvent & { currentTarget: EventTarget & HTMLButtonElement }): void {
 		if (disabled || reducedMotion || !motionReady || rotationButtonProps.disabled) return;
 		rotationButtonProps.onclick?.(event);
 		if (event.defaultPrevented) return;
@@ -168,10 +149,9 @@
 		gsapRef?.killTweensOf([...slideElements, ...contentElements, ...bgElements, currentCounterEl]);
 		for (const timeline of transitionTimelines) timeline.kill();
 		transitionTimelines = [];
-		gsapRef?.set(
-			[...slideElements, ...contentElements, ...bgElements, currentCounterEl].filter(Boolean),
-			{ clearProps: 'transform,opacity' }
-		);
+		gsapRef?.set([...slideElements, ...contentElements, ...bgElements, currentCounterEl].filter(Boolean), {
+			clearProps: 'transform,opacity'
+		});
 		isAnimating = false;
 		currentLabel = slideNumber(currentSlide);
 	}
@@ -360,9 +340,7 @@
 					ease: 'power2.out',
 					onComplete: () => {
 						if (!motionReady) return;
-						transitionTimelines = transitionTimelines.filter(
-							(timeline) => timeline !== tlIn && timeline !== tlOut
-						);
+						transitionTimelines = transitionTimelines.filter((timeline) => timeline !== tlIn && timeline !== tlOut);
 						isAnimating = false;
 						startCounterProgress();
 						startBgZoom(toIndex);
@@ -395,20 +373,8 @@
 	}
 
 	type ButtonEvent = MouseEvent & { currentTarget: EventTarget & HTMLButtonElement };
-	function goToSlide(
-		next: number,
-		reason: CarouselIndexChangeDetails['reason'],
-		event?: ButtonEvent
-	) {
-		if (
-			disabled ||
-			totalSlides < 2 ||
-			next < 0 ||
-			next >= totalSlides ||
-			next === currentSlide ||
-			isAnimating
-		)
-			return;
+	function goToSlide(next: number, reason: CarouselIndexChangeDetails['reason'], event?: ButtonEvent) {
+		if (disabled || totalSlides < 2 || next < 0 || next >= totalSlides || next === currentSlide || isAnimating) return;
 		indexState.request(next, { reason, event });
 		// A rejected automatic proposal must retain a fresh rotation deadline.
 		if (reason === 'autoplay' && currentSlide !== next) startCounterProgress();
@@ -483,9 +449,7 @@
 			gsapContext = gsap.context(() => {
 				slideElements = Array.from(carouselEl?.querySelectorAll<HTMLDivElement>('.mc-slide') ?? []);
 				bgElements = Array.from(carouselEl?.querySelectorAll<HTMLDivElement>('.mc-slide-bg') ?? []);
-				contentElements = Array.from(
-					carouselEl?.querySelectorAll<HTMLDivElement>('.mc-slide-content') ?? []
-				);
+				contentElements = Array.from(carouselEl?.querySelectorAll<HTMLDivElement>('.mc-slide-content') ?? []);
 
 				slideElements.forEach((slide, index) => {
 					const content = contentElements[index];
@@ -533,13 +497,9 @@
 			clearAutoplay();
 			stopCounterProgress();
 
-			const targets = [
-				...slideElements,
-				...bgElements,
-				...contentElements,
-				progressBarEl,
-				currentCounterEl
-			].filter((element): element is HTMLElement => element !== null);
+			const targets = [...slideElements, ...bgElements, ...contentElements, progressBarEl, currentCounterEl].filter(
+				(element): element is HTMLElement => element !== null
+			);
 
 			gsapRef?.killTweensOf(targets);
 			gsapContext?.revert();
@@ -575,8 +535,7 @@
 		onmouseleave={(event) => {
 			onmouseleave?.(event);
 			hovered = false;
-		}}
-	>
+		}}>
 		{#each slides as slide, index (slide.id)}
 			<div
 				class="mc-slide"
@@ -585,12 +544,8 @@
 				aria-roledescription={text.slideRoleDescription}
 				aria-label={text.slide(index, totalSlides)}
 				aria-hidden={index !== currentSlide}
-				inert={index !== currentSlide}
-			>
-				<div
-					class="mc-slide-bg"
-					style={createSlideStyle(slide.image, slide.filter, slide.backgroundPosition)}
-				></div>
+				inert={index !== currentSlide}>
+				<div class="mc-slide-bg" style={createSlideStyle(slide.image, slide.filter, slide.backgroundPosition)}></div>
 				<div class="mc-slide-content">
 					{#if slideContent}{@render slideContent(slide, index)}{:else}
 						<h4>{slide.header}</h4>
@@ -599,12 +554,9 @@
 						<p>{@html textToHtml(slide.descriptionHtml)}</p>
 						<div class="buttons">
 							{#each slide.buttons as button (button.id)}
-								<button
-									type="button"
-									class={button.class}
-									style={button.customStyle}
-									onclick={() => scrollToTarget(button.target)}>{button.title}</button
-								>
+								<button type="button" class={button.class} style={button.customStyle} onclick={() => scrollToTarget(button.target)}>
+									{button.title}
+								</button>
 							{/each}
 						</div>
 					{/if}
@@ -623,8 +575,8 @@
 						class:active={index === currentSlide}
 						aria-label={paginationButtonProps['aria-label'] ?? text.goToSlide(index)}
 						aria-pressed={index === currentSlide}
-						onclick={(event) => paginate(index, event)}
-					></button>
+						onclick={(event) => paginate(index, event)}>
+					</button>
 				{/each}
 			</div>
 
@@ -636,10 +588,9 @@
 						class={['mc-rotation-control', rotationButtonProps.class]}
 						disabled={disabled || reducedMotion || !motionReady || rotationButtonProps.disabled}
 						onclick={toggleRotation}
-						aria-label={rotationButtonProps['aria-label'] ??
-							(pausedByUser || pausedByFocus ? text.resumeAction : text.pauseAction)}
-						>{pausedByUser || pausedByFocus ? text.resume : text.pause}</button
-					>
+						aria-label={rotationButtonProps['aria-label'] ?? (pausedByUser || pausedByFocus ? text.resumeAction : text.pauseAction)}>
+						{pausedByUser || pausedByFocus ? text.resume : text.pause}
+					</button>
 				{/if}
 				<button
 					{...previousButtonProps}
@@ -647,13 +598,12 @@
 					type="button"
 					disabled={disabled || previousButtonProps.disabled}
 					aria-label={previousButtonProps['aria-label'] ?? text.previous}
-					onclick={previousSlide}
-				>
-					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
-						><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path
-							d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z"
-						/></svg
-					>
+					onclick={previousSlide}>
+					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+						<!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+						<path
+							d="M169.4 297.4C156.9 309.9 156.9 330.2 169.4 342.7L361.4 534.7C373.9 547.2 394.2 547.2 406.7 534.7C419.2 522.2 419.2 501.9 406.7 489.4L237.3 320L406.6 150.6C419.1 138.1 419.1 117.8 406.6 105.3C394.1 92.8 373.8 92.8 361.3 105.3L169.3 297.3z" />
+					</svg>
 				</button>
 				<span class="current" bind:this={currentCounterEl}>{currentLabel}</span>
 				<span class="separator">/</span>
@@ -664,13 +614,12 @@
 					type="button"
 					disabled={disabled || nextButtonProps.disabled}
 					aria-label={nextButtonProps['aria-label'] ?? text.next}
-					onclick={nextSlide}
-				>
-					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"
-						><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path
-							d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z"
-						/></svg
-					>
+					onclick={nextSlide}>
+					<svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+						<!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.-->
+						<path
+							d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+					</svg>
 				</button>
 				<div class="mc-counter-progress">
 					<span class="mc-counter-progress-fill" style={`width: ${progressFill}%;`}></span>

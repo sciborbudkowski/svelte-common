@@ -103,30 +103,25 @@ describe('modal actions and lifetime', () => {
 		expect(modalsState.confirmModal.isOpen).toBe(true);
 	});
 
-	it.each(['Escape', 'backdrop', 'close button', 'cancel button'])(
-		'blocks %s while confirming',
-		async (dismissal) => {
-			const { target } = render(ConfirmModal, {});
-			const action = deferred();
-			const onCancel = vi.fn();
-			openConfirmModal('First', () => action.promise, { onCancel });
-			await update();
-			button(target, '.brand').click();
-			await update();
-			if (dismissal === 'Escape')
-				window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
-			else if (dismissal === 'backdrop')
-				(target.querySelector('.modal-backdrop') as HTMLElement).click();
-			else button(target, dismissal === 'close button' ? '.button-close' : '.outline').click();
-			await update();
-			expect(onCancel).not.toHaveBeenCalled();
-			expect(modalsState.confirmModal.isOpen).toBe(true);
-			expect(button(target, '.button-close').disabled).toBe(true);
-			action.resolve();
-			await update();
-			expect(modalsState.confirmModal.isOpen).toBe(false);
-		}
-	);
+	it.each(['Escape', 'backdrop', 'close button', 'cancel button'])('blocks %s while confirming', async (dismissal) => {
+		const { target } = render(ConfirmModal, {});
+		const action = deferred();
+		const onCancel = vi.fn();
+		openConfirmModal('First', () => action.promise, { onCancel });
+		await update();
+		button(target, '.brand').click();
+		await update();
+		if (dismissal === 'Escape') window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+		else if (dismissal === 'backdrop') (target.querySelector('.modal-backdrop') as HTMLElement).click();
+		else button(target, dismissal === 'close button' ? '.button-close' : '.outline').click();
+		await update();
+		expect(onCancel).not.toHaveBeenCalled();
+		expect(modalsState.confirmModal.isOpen).toBe(true);
+		expect(button(target, '.button-close').disabled).toBe(true);
+		action.resolve();
+		await update();
+		expect(modalsState.confirmModal.isOpen).toBe(false);
+	});
 
 	it('does not let an old async confirmation close or unlock its replacement', async () => {
 		const { target } = render(ConfirmModal, {});
@@ -209,24 +204,21 @@ describe('modal actions and lifetime', () => {
 		expect(modalsState.customModal.custom.context).toBe('replacement');
 	});
 
-	it.each(['close button', 'cancel button'])(
-		'closes through %s even when onCancel throws',
-		async (dismissal) => {
-			const { target } = render(ConfirmModal, {});
-			const error = new Error('cancel failed');
-			const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-			openConfirmModal('First', () => {}, {
-				onCancel: () => {
-					throw error;
-				}
-			});
-			await update();
-			button(target, dismissal === 'close button' ? '.button-close' : '.outline').click();
-			await update();
-			expect(modalsState.confirmModal.isOpen).toBe(false);
-			expect(errorSpy).toHaveBeenCalledWith(expect.any(String), error);
-		}
-	);
+	it.each(['close button', 'cancel button'])('closes through %s even when onCancel throws', async (dismissal) => {
+		const { target } = render(ConfirmModal, {});
+		const error = new Error('cancel failed');
+		const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+		openConfirmModal('First', () => {}, {
+			onCancel: () => {
+				throw error;
+			}
+		});
+		await update();
+		button(target, dismissal === 'close button' ? '.button-close' : '.outline').click();
+		await update();
+		expect(modalsState.confirmModal.isOpen).toBe(false);
+		expect(errorSpy).toHaveBeenCalledWith(expect.any(String), error);
+	});
 
 	it('preserves a new confirmation opened by onCancel', async () => {
 		const { target } = render(ConfirmModal, {});
@@ -254,10 +246,7 @@ describe('modal actions and lifetime', () => {
 	it('keeps a failed confirmation open and allows another attempt', async () => {
 		const { target } = render(ConfirmModal, {});
 		const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
-		const callback = vi
-			.fn()
-			.mockRejectedValueOnce(new Error('failed'))
-			.mockResolvedValueOnce(undefined);
+		const callback = vi.fn().mockRejectedValueOnce(new Error('failed')).mockResolvedValueOnce(undefined);
 		openConfirmModal('First', callback);
 		await update();
 		button(target, '.brand').click();
@@ -315,27 +304,22 @@ describe('modal focus and accessible names', () => {
 		expect(second.contains(document.activeElement)).toBe(true);
 	});
 
-	it.each([ConfirmModal, AlertModal])(
-		'labels built-in dialogs with their visible header',
-		async (component) => {
-			const { target } = render(component, {});
-			if (component === ConfirmModal) openConfirmModal('Confirm', () => {});
-			else openAlertModal('Alert');
-			await update();
-			const dialog = target.querySelector('[role="dialog"]')!;
-			const labelId = dialog.getAttribute('aria-labelledby')!;
-			expect(labelId).toBeTruthy();
-			expect(document.getElementById(labelId)?.textContent?.trim()).toBeTruthy();
-		}
-	);
+	it.each([ConfirmModal, AlertModal])('labels built-in dialogs with their visible header', async (component) => {
+		const { target } = render(component, {});
+		if (component === ConfirmModal) openConfirmModal('Confirm', () => {});
+		else openAlertModal('Alert');
+		await update();
+		const dialog = target.querySelector('[role="dialog"]')!;
+		const labelId = dialog.getAttribute('aria-labelledby')!;
+		expect(labelId).toBeTruthy();
+		expect(document.getElementById(labelId)?.textContent?.trim()).toBeTruthy();
+	});
 
 	it('accepts an explicit name for a custom dialog without a header', async () => {
 		const { target } = render(Modal, { id: 'custom', ariaLabel: 'Edit profile' });
 		openModal('custom');
 		await update();
-		expect(target.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe(
-			'Edit profile'
-		);
+		expect(target.querySelector('[role="dialog"]')?.getAttribute('aria-label')).toBe('Edit profile');
 	});
 
 	it('skips hidden, inert and disabled controls when wrapping keyboard focus', async () => {
@@ -357,9 +341,7 @@ describe('modal focus and accessible names', () => {
 		await update();
 		const first = button(target, '.button-close');
 		first.focus();
-		window.dispatchEvent(
-			new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, cancelable: true })
-		);
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, cancelable: true }));
 		expect(document.activeElement).toBe(document.getElementById('last-visible'));
 		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
 		expect(document.activeElement).toBe(first);

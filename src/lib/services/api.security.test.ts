@@ -35,15 +35,10 @@ describe('API cache isolation and offline replay', () => {
 	});
 	it('does not cache private requests without an explicit partition', async () => {
 		const cache = memoryCache();
-		const fetcher = vi
-			.fn()
-			.mockResolvedValueOnce(response('User A'))
-			.mockRejectedValueOnce(new Error('offline'));
+		const fetcher = vi.fn().mockResolvedValueOnce(response('User A')).mockRejectedValueOnce(new Error('offline'));
 		const client = new ApiClient({ fetch: fetcher, cache: { adapter: cache.adapter } });
 		await client.get('/profile', { headers: { Authorization: 'Bearer A' } });
-		expect((await client.get('/profile', { headers: { Authorization: 'Bearer B' } })).error).toBe(
-			true
-		);
+		expect((await client.get('/profile', { headers: { Authorization: 'Bearer B' } })).error).toBe(true);
 		expect(cache.values.size).toBe(0);
 	});
 	it('treats cookie-enabled requests as private even without Authorization', async () => {
@@ -58,10 +53,7 @@ describe('API cache isolation and offline replay', () => {
 	it('isolates sessions, supports logout, and never stores bearer tokens in keys', async () => {
 		const cache = memoryCache();
 		let scope: string | null = 'user-a';
-		const fetcher = vi
-			.fn()
-			.mockResolvedValueOnce(response('A'))
-			.mockRejectedValue(new Error('offline'));
+		const fetcher = vi.fn().mockResolvedValueOnce(response('A')).mockRejectedValue(new Error('offline'));
 		const client = new ApiClient({
 			fetch: fetcher,
 			cache: { adapter: cache.adapter, scope: () => scope }
@@ -79,10 +71,7 @@ describe('API cache isolation and offline replay', () => {
 		const cache = memoryCache();
 		const client = new ApiClient({
 			credentials: 'omit',
-			fetch: vi
-				.fn()
-				.mockResolvedValueOnce(response('PL'))
-				.mockRejectedValueOnce(new Error('offline')),
+			fetch: vi.fn().mockResolvedValueOnce(response('PL')).mockRejectedValueOnce(new Error('offline')),
 			cache: { adapter: cache.adapter }
 		});
 		await client.get('/text', { headers: { 'Accept-Language': 'pl' } });

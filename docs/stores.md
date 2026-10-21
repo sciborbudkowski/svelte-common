@@ -63,10 +63,8 @@ where required by your application:
 		} catch {
 			// Storage is optional.
 		}
-		const systemDark =
-			typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
-		document.documentElement.dataset.theme =
-			preference === 'dark' || (preference === 'system' && systemDark) ? 'dark' : 'light';
+		const systemDark = typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches;
+		document.documentElement.dataset.theme = preference === 'dark' || (preference === 'system' && systemDark) ? 'dark' : 'light';
 	})();
 </script>
 ```

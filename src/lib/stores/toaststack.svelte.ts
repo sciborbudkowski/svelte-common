@@ -54,18 +54,14 @@ function notifyClose(toast: UIToast, reason: ToastCloseReason): void {
 	}
 }
 
-export function showToast(
-	input: Omit<UIToast, 'id' | 'timestamp'> & Partial<Pick<UIToast, 'id' | 'timestamp'>>
-) {
+export function showToast(input: Omit<UIToast, 'id' | 'timestamp'> & Partial<Pick<UIToast, 'id' | 'timestamp'>>) {
 	requireBrowser('showToast');
 
 	const defaultDuration = input.type === 'error' ? 8000 : TOAST_VIEW_DURATION_MS;
 	const requestedDuration = input.duration;
 
 	const duration =
-		typeof requestedDuration === 'number' &&
-		Number.isFinite(requestedDuration) &&
-		requestedDuration > 0
+		typeof requestedDuration === 'number' && Number.isFinite(requestedDuration) && requestedDuration > 0
 			? requestedDuration
 			: defaultDuration;
 

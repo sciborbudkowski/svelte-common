@@ -256,3 +256,14 @@
 ### Added
 
 - CI
+
+### Fixed
+- code formatting
+
+## 1.2.2 (21.10.2026)
+
+### Added
+- DateTimePicker component
+
+### Fixed
+- alert modal OK button styling

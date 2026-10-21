@@ -120,8 +120,7 @@ afterEach(async () => {
 	animation.timeline.mockClear();
 	animation.set.mockClear();
 	animation.killTweensOf.mockClear();
-	if (originalAnimations)
-		Object.defineProperty(HTMLElement.prototype, 'getAnimations', originalAnimations);
+	if (originalAnimations) Object.defineProperty(HTMLElement.prototype, 'getAnimations', originalAnimations);
 	else Reflect.deleteProperty(HTMLElement.prototype, 'getAnimations');
 });
 
@@ -225,10 +224,7 @@ describe('card and selection APIs', () => {
 		const { target } = render(AccordionFixture, props);
 		target.querySelectorAll<HTMLButtonElement>('button')[1].click();
 		await update();
-		expect(changed).toHaveBeenCalledWith(
-			['two'],
-			expect.objectContaining({ reason: 'trigger', itemId: 'two' })
-		);
+		expect(changed).toHaveBeenCalledWith(['two'], expect.objectContaining({ reason: 'trigger', itemId: 'two' }));
 		expect(props.value).toEqual(['one']);
 		expect(button(target).getAttribute('aria-expanded')).toBe('true');
 		props.value = ['two'];
@@ -248,9 +244,7 @@ describe('card and selection APIs', () => {
 		await update();
 		expect(target.querySelectorAll('[aria-expanded="true"]')).toHaveLength(0);
 		expect(changed).not.toHaveBeenCalled();
-		expect(
-			target.querySelector('[data-testid="selection"]')?.classList.contains('custom-accordion')
-		).toBe(true);
+		expect(target.querySelector('[data-testid="selection"]')?.classList.contains('custom-accordion')).toBe(true);
 	});
 });
 
@@ -270,10 +264,7 @@ describe('pure dialogs and managed adapters', () => {
 		await update();
 		button(target).click();
 		await update();
-		expect(changed).toHaveBeenCalledWith(
-			false,
-			expect.objectContaining({ reason: 'close-button' })
-		);
+		expect(changed).toHaveBeenCalledWith(false, expect.objectContaining({ reason: 'close-button' }));
 		expect(target.querySelector('[role="dialog"]')).not.toBeNull();
 		expect(outside.hasAttribute('inert')).toBe(true);
 		props.open = false;
@@ -373,10 +364,7 @@ describe('carousel ownership', () => {
 		await update();
 		target.querySelector<HTMLButtonElement>('.mc-rotation-control')!.click();
 		await update();
-		expect(changed).toHaveBeenCalledWith(
-			false,
-			expect.objectContaining({ reason: 'rotation-control' })
-		);
+		expect(changed).toHaveBeenCalledWith(false, expect.objectContaining({ reason: 'rotation-control' }));
 		expect(target.querySelector('.modern-carousel')?.getAttribute('data-paused')).toBe('true');
 		props.paused = false;
 		await update();
@@ -429,10 +417,7 @@ describe('controlled drag and typed native wrappers', () => {
 		expect(node.style.left).toBe('');
 		pointer(node, 'pointerup', 50, 60);
 		await update();
-		expect(changed).toHaveBeenCalledWith(
-			{ left: 40, top: 50 },
-			expect.objectContaining({ reason: 'drag' })
-		);
+		expect(changed).toHaveBeenCalledWith({ left: 40, top: 50 }, expect.objectContaining({ reason: 'drag' }));
 		expect(node.style.left).toBe('');
 		props.dragPosition = { left: 25, top: 35 };
 		await update();
@@ -515,12 +500,8 @@ describe('independent renderers and native presentation props', () => {
 			'aria-label': 'Working',
 			'data-testid': 'spinner'
 		});
-		expect(spinner.target.querySelector('.spinner')?.classList.contains('custom-spinner')).toBe(
-			true
-		);
-		expect(spinner.target.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe(
-			'Working'
-		);
+		expect(spinner.target.querySelector('.spinner')?.classList.contains('custom-spinner')).toBe(true);
+		expect(spinner.target.querySelector('[role="status"]')?.getAttribute('aria-label')).toBe('Working');
 		const avatar = render(Avatar, {
 			class: { 'custom-avatar': true },
 			type: 'image',
@@ -547,8 +528,6 @@ describe('independent renderers and native presentation props', () => {
 			style: '--hint-color: blue;'
 		});
 		expect(hint.target.querySelector('.scroll-hint')?.classList.contains('custom-hint')).toBe(true);
-		expect(hint.target.querySelector('[data-testid="hint"]')?.getAttribute('aria-hidden')).toBe(
-			'true'
-		);
+		expect(hint.target.querySelector('[data-testid="hint"]')?.getAttribute('aria-hidden')).toBe('true');
 	});
 });

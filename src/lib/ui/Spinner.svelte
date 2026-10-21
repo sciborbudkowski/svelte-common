@@ -39,8 +39,8 @@
         --c: {spinnerColor};
         --at: {animationType};
         --d: {durationMs}ms;
-        --ir: {initialRotation}deg; {style ?? ''}"
-></div>
+        --ir: {initialRotation}deg; {style ?? ''}">
+</div>
 
 <style>
 	.spinner {

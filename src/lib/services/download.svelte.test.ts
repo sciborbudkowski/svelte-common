@@ -36,11 +36,7 @@ describe('download saving', () => {
 			expect(picker).toHaveBeenCalled();
 			return Promise.resolve(new Response('file'));
 		});
-		const result = await new ApiClient({ fetch: fetcher }).downloadAndSave(
-			'/file',
-			{},
-			{ suggestedName: 'report.txt' }
-		);
+		const result = await new ApiClient({ fetch: fetcher }).downloadAndSave('/file', {}, { suggestedName: 'report.txt' });
 		expect(result.error).toBe(false);
 		expect(picker).toHaveBeenCalledWith({ suggestedName: 'report.txt' });
 		expect(writable.write).toHaveBeenCalledWith(expect.any(Blob));
@@ -48,10 +44,7 @@ describe('download saving', () => {
 		expect(DownloadURL.createObjectURL).not.toHaveBeenCalled();
 	});
 	it('falls back to a link when a picker is blocked and revokes its URL after a grace period', async () => {
-		vi.stubGlobal(
-			'showSaveFilePicker',
-			vi.fn().mockRejectedValue(new DOMException('blocked', 'SecurityError'))
-		);
+		vi.stubGlobal('showSaveFilePicker', vi.fn().mockRejectedValue(new DOMException('blocked', 'SecurityError')));
 		expect(
 			(
 				await new ApiClient({
@@ -66,10 +59,7 @@ describe('download saving', () => {
 		expect(DownloadURL.revokeObjectURL).toHaveBeenCalledWith('blob:audit');
 	});
 	it('preserves picker cancellation without fetching or starting another save flow', async () => {
-		vi.stubGlobal(
-			'showSaveFilePicker',
-			vi.fn().mockRejectedValue(new DOMException('cancel', 'AbortError'))
-		);
+		vi.stubGlobal('showSaveFilePicker', vi.fn().mockRejectedValue(new DOMException('cancel', 'AbortError')));
 		const fetcher = vi.fn();
 		expect(await new ApiClient({ fetch: fetcher }).downloadAndSave('/file')).toEqual({
 			error: false,

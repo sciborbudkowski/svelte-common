@@ -1,3 +1,4 @@
+<!-- src/lib/ui/fixtures/AccordionFixture.svelte -->
 <script lang="ts">
 	import Accordion from '../Accordion/Accordion.svelte';
 	import AccordionItem from '../Accordion/AccordionItem.svelte';
@@ -17,8 +18,6 @@
 </script>
 
 <Accordion defaultOpen={defaults} {multiple}>
-	<AccordionItem id="one" title="One" isOpen={initiallyOpen} {onOpenChange}
-		>One content</AccordionItem
-	>
+	<AccordionItem id="one" title="One" isOpen={initiallyOpen} {onOpenChange}>One content</AccordionItem>
 	<AccordionItem id="two" title="Two" isOpen={secondInitiallyOpen}>Two content</AccordionItem>
 </Accordion>

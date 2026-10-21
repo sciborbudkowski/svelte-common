@@ -18,9 +18,7 @@ explicit subpaths also avoid resolving the entire root export graph.
 	const api = new ApiClient({ baseUrl: '/api' });
 </script>
 
-<Avatar {...avatarProps} />
-<p>{friendlyFileSize(2048)}</p>
-<button type="button" onclick={() => api.get('/status')}>Check status</button>
+<Avatar {...avatarProps} /><p>{friendlyFileSize(2048)}</p><button type="button" onclick={() => api.get('/status')}>Check status</button>
 ```
 
 ## Public import paths

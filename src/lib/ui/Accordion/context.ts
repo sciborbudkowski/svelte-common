@@ -1,3 +1,4 @@
+// src/lib/ui/Accordion/context.ts
 export const ACCORDION = Symbol('svelte-common accordion');
 
 export interface AccordionContext {
